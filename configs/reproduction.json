@@ -1,0 +1,23 @@
+{
+  "protocol_version": "1.0-A",
+  "code_module": "FFF",
+  "code_presentation": "2014J",
+  "week_min": 1,
+  "week_max": 29,
+  "horizon_weeks": 4,
+  "prediction_week": 10,
+  "prediction_week_min": 1,
+  "prediction_week_max": 25,
+  "test_size": 0.2,
+  "random_state": 42,
+  "assessment_type": "TMA",
+  "deadline_window_weeks": 1,
+  "deadline_week_reference": "destination_week",
+  "inactivity_cap": 3,
+  "absorbing_state": "Withdrawn",
+  "base_state_order": ["00", "0E", "EE", "AE", "Withdrawn"],
+  "inactivity_state_order": ["00_1", "00_2", "00_3plus", "0E", "EE", "AE", "Withdrawn"],
+  "phase_order": ["deadline", "ordinary"],
+  "smoothing_alpha": 0.0,
+  "primary_metric": "brier_score"
+}

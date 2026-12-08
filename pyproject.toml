@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oulad-dropout-markov"
+version = "1.0.0"
+description = "Reproduction and retrospective extensions of OULAD dropout Markov chains"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Shaira Li"}]
+dynamic = ["dependencies"]
+
+[project.urls]
+Repository = "https://github.com/Abyssinian123/Markov-Chain-Modeling-of-Student-Dropout-Risk"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E402"]

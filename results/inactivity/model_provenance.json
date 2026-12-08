@@ -1,0 +1,22 @@
+{
+  "model_id": "INACTIVITY",
+  "feature_columns": [
+    "state_inactivity"
+  ],
+  "forbidden_features": [
+    "final_result",
+    "first_assessment_submitted",
+    "first_assessment_score",
+    "date_unregistration",
+    "withdrawal_week"
+  ],
+  "student_split_file": "outputs/data/student_split.csv",
+  "fit_week_range": [
+    1,
+    29
+  ],
+  "zero_row_fallback": [],
+  "horizon_weeks": 4,
+  "inactivity_cap": 3,
+  "validation_design": "retrospective held-out students, not prospective calendar-time validation"
+}

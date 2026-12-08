@@ -1,0 +1,17 @@
+phase,state_from,event,count,n_origin,probability
+deadline,00,restore_activity,1594,3844,0.41467221644120705
+deadline,00,withdraw,75,3844,0.01951092611862643
+deadline,0E,withdraw,69,11152,0.006187230989956959
+deadline,EE,withdraw,12,2933,0.004091374019774974
+deadline,AE,withdraw,2,1104,0.0018115942028985507
+deadline,0E,to_inactive,1072,11152,0.09612625538020086
+deadline,EE,to_inactive,85,2933,0.028980565973406067
+deadline,AE,to_inactive,35,1104,0.03170289855072464
+ordinary,00,restore_activity,1342,4959,0.27061907642669897
+ordinary,00,withdraw,156,4959,0.03145795523290986
+ordinary,0E,withdraw,90,10514,0.008560015217804832
+ordinary,EE,withdraw,67,3203,0.0209178894786138
+ordinary,AE,withdraw,0,21,0.0
+ordinary,0E,to_inactive,1806,10514,0.17177097203728361
+ordinary,EE,to_inactive,211,3203,0.06587574149235093
+ordinary,AE,to_inactive,0,21,0.0

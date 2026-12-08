@@ -1,0 +1,81 @@
+{
+  "code_module": "FFF",
+  "code_presentation": "2013J",
+  "course_length_days": 268,
+  "n_raw_students": 2283,
+  "n_raw_vle_logs": 1172101,
+  "n_vle_resources": 529,
+  "last_planned_week": 29,
+  "n_missing_registration": 1,
+  "n_withdrawal_date_outcome_conflicts": 4,
+  "n_label_excluded_students": 5,
+  "n_eligible_before_removing_overlap": 2278,
+  "n_overlap_students": 117,
+  "n_eligible_overlap_students": 117,
+  "n_eligible_students": 2161,
+  "n_prediction_students": 1909,
+  "n_predictions": 43814,
+  "n_positive": 1101,
+  "tma_schedule": [
+    {
+      "id_assessment": 34873,
+      "deadline_day": 19,
+      "deadline_week": 3
+    },
+    {
+      "id_assessment": 34874,
+      "deadline_day": 47,
+      "deadline_week": 7
+    },
+    {
+      "id_assessment": 34875,
+      "deadline_day": 96,
+      "deadline_week": 14
+    },
+    {
+      "id_assessment": 34876,
+      "deadline_day": 131,
+      "deadline_week": 19
+    },
+    {
+      "id_assessment": 34877,
+      "deadline_day": 173,
+      "deadline_week": 25
+    }
+  ],
+  "deadline_weeks": [
+    3,
+    7,
+    14,
+    19,
+    25
+  ],
+  "phase_deadline_weeks": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    13,
+    14,
+    15,
+    18,
+    19,
+    20,
+    24,
+    25,
+    26
+  ],
+  "n_registered": 2283,
+  "n_overlap_excluded": 117,
+  "n_invalid_dates_excluded": 5,
+  "n_eligible": 2161,
+  "deadline_days": [
+    19,
+    47,
+    96,
+    131,
+    173
+  ]
+}

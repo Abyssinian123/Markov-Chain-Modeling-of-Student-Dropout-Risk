@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite this implementation together with the original method paper and OULAD dataset listed in README.md."
+type: software
+title: "Markov Chain Modeling of Student Dropout Risk: OULAD Reproduction and Extensions"
+version: 1.0.0
+date-released: 2026-12-08
+authors:
+  - family-names: Li
+    given-names: Shaira
+license: MIT
+repository-code: "https://github.com/Abyssinian123/Markov-Chain-Modeling-of-Student-Dropout-Risk"
+url: "https://github.com/Abyssinian123/Markov-Chain-Modeling-of-Student-Dropout-Risk"
+abstract: "A course-project Python reproduction of absorbing Markov chains for OULAD behavior, with retrospective deadline, inactivity and time-varying hazard experiments."

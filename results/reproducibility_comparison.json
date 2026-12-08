@@ -1,0 +1,1017 @@
+{
+  "verification_date": "2026-12-08",
+  "verification_status": "VERIFIED",
+  "numeric_absolute_tolerance": 1e-12,
+  "archived_course_output_comparisons": [
+    {
+      "file": "baseline/calibration_by_state.csv",
+      "rows": 4,
+      "columns": 4,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "baseline/metrics_A_BASE.csv",
+      "rows": 1,
+      "columns": 9,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "baseline/metrics_by_week.csv",
+      "rows": 25,
+      "columns": 11,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "baseline/predictions_A_BASE.csv",
+      "rows": 8627,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "baseline/row_diagnostics.csv",
+      "rows": 5,
+      "columns": 4,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "baseline/transition_counts.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "baseline/transition_probabilities.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "data/assessment_schedule.csv",
+      "rows": 13,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "data/prediction_samples.csv",
+      "rows": 42674,
+      "columns": 7,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "data/student_metadata_reproduction.csv",
+      "rows": 2365,
+      "columns": 11,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "data/student_split.csv",
+      "rows": 2339,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "data/student_weekly_states.csv",
+      "rows": 68585,
+      "columns": 12,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "data/transition_samples.csv",
+      "rows": 47284,
+      "columns": 7,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "data/week_calendar.csv",
+      "rows": 29,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/key_transitions.csv",
+      "rows": 16,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/metrics_B_DEADLINE.csv",
+      "rows": 1,
+      "columns": 9,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/predictions_B_DEADLINE.csv",
+      "rows": 8627,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/risk_by_origin_state.csv",
+      "rows": 100,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/row_diagnostics.csv",
+      "rows": 10,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/transition_counts_deadline.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/transition_counts_ordinary.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/transition_probabilities_deadline.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/transition_probabilities_ordinary.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/weekly_comparison.csv",
+      "rows": 25,
+      "columns": 10,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "hazard/conditional_activity_matrix.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "hazard/fold_metrics.csv",
+      "rows": 20,
+      "columns": 11,
+      "max_abs_numeric_difference": 2.2967738821932926e-15
+    },
+    {
+      "file": "hazard/hazard_coefficients.csv",
+      "rows": 13,
+      "columns": 3,
+      "max_abs_numeric_difference": 7.762679388179095e-13
+    },
+    {
+      "file": "hazard/metrics.csv",
+      "rows": 8,
+      "columns": 12,
+      "max_abs_numeric_difference": 6.0021432268797525e-15
+    },
+    {
+      "file": "hazard/paired_comparisons_2013J.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 2.999987411267391e-16
+    },
+    {
+      "file": "hazard/predictions_2013J_transfer.csv",
+      "rows": 175256,
+      "columns": 7,
+      "max_abs_numeric_difference": 4.418687638008123e-14
+    },
+    {
+      "file": "hazard/predictions_cross_validation.csv",
+      "rows": 136188,
+      "columns": 8,
+      "max_abs_numeric_difference": 1.4488410471358293e-14
+    },
+    {
+      "file": "hazard/weekly_hazards_2013J.csv",
+      "rows": 464,
+      "columns": 5,
+      "max_abs_numeric_difference": 4.657385588302532e-14
+    },
+    {
+      "file": "hazard/weekly_metrics.csv",
+      "rows": 200,
+      "columns": 11,
+      "max_abs_numeric_difference": 1.2899403767363538e-14
+    },
+    {
+      "file": "inactivity/metrics_by_week.csv",
+      "rows": 25,
+      "columns": 11,
+      "max_abs_numeric_difference": 1.0001765041178778e-16
+    },
+    {
+      "file": "inactivity/metrics_INACTIVITY.csv",
+      "rows": 1,
+      "columns": 9,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/predictions_INACTIVITY.csv",
+      "rows": 8627,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/recovery_withdrawal_by_inactivity.csv",
+      "rows": 3,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/robustness_by_group.csv",
+      "rows": 6,
+      "columns": 8,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/row_diagnostics.csv",
+      "rows": 7,
+      "columns": 4,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/subgroup_00_risk_by_inactivity.csv",
+      "rows": 3,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/transition_counts.csv",
+      "rows": 7,
+      "columns": 8,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/transition_probabilities.csv",
+      "rows": 7,
+      "columns": 8,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "multicohort/cohort_audit.csv",
+      "rows": 22,
+      "columns": 16,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "multicohort/metrics_2014J.csv",
+      "rows": 28,
+      "columns": 10,
+      "max_abs_numeric_difference": 2.0122792321330962e-16
+    },
+    {
+      "file": "multicohort/predictions_2014J.csv",
+      "rows": 181967,
+      "columns": 12,
+      "max_abs_numeric_difference": 4.0245584642661925e-16
+    },
+    {
+      "file": "multicohort/validation_by_cohort.csv",
+      "rows": 54,
+      "columns": 4,
+      "max_abs_numeric_difference": 1.0408340855860843e-16
+    },
+    {
+      "file": "multicohort/validation_metrics.csv",
+      "rows": 9,
+      "columns": 4,
+      "max_abs_numeric_difference": 1.0061396160665481e-16
+    },
+    {
+      "file": "multicohort/weekly_metrics_2014J.csv",
+      "rows": 700,
+      "columns": 11,
+      "max_abs_numeric_difference": 2.983724378680108e-16
+    },
+    {
+      "file": "reproduction/audit/foreign_key_audit.csv",
+      "rows": 10,
+      "columns": 3,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/audit/raw_table_audit.csv",
+      "rows": 7,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/audit/raw_table_schema.csv",
+      "rows": 43,
+      "columns": 4,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/audit/selected_table_counts.csv",
+      "rows": 7,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/comparison_summary.csv",
+      "rows": 29,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/excluded_rare_state_students.csv",
+      "rows": 6,
+      "columns": 1,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/numeric_comparison.csv",
+      "rows": 308,
+      "columns": 12,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P1/absorption_probabilities.csv",
+      "rows": 4,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P1/expected_absorption_time.csv",
+      "rows": 4,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P1/N.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P1/Q.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P1/R.csv",
+      "rows": 4,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P1/transition_counts.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P1/transition_probabilities.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P2/absorption_probabilities.csv",
+      "rows": 4,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P2/expected_absorption_time.csv",
+      "rows": 4,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P2/N.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P2/Q.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P2/R.csv",
+      "rows": 4,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P2/transition_counts.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P2/transition_probabilities.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P3/absorption_probabilities.csv",
+      "rows": 3,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P3/expected_absorption_time.csv",
+      "rows": 3,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P3/N.csv",
+      "rows": 3,
+      "columns": 4,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P3/Q.csv",
+      "rows": 3,
+      "columns": 4,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P3/R.csv",
+      "rows": 3,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P3/transition_counts.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P3/transition_probabilities.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/reference_availability.csv",
+      "rows": 2,
+      "columns": 3,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/state_frequencies.csv",
+      "rows": 21,
+      "columns": 3,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "run/quality_checks.csv",
+      "rows": 42,
+      "columns": 3,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "transfer/metrics.csv",
+      "rows": 20,
+      "columns": 9,
+      "max_abs_numeric_difference": 6.196432256189155e-15
+    },
+    {
+      "file": "transfer/paired_comparisons.csv",
+      "rows": 16,
+      "columns": 6,
+      "max_abs_numeric_difference": 2.999987411267391e-16
+    },
+    {
+      "file": "transfer/predictions_2013B.csv",
+      "rows": 32096,
+      "columns": 15,
+      "max_abs_numeric_difference": 4.558853294867049e-14
+    },
+    {
+      "file": "transfer/predictions_2014B.csv",
+      "rows": 28188,
+      "columns": 15,
+      "max_abs_numeric_difference": 4.558853294867049e-14
+    },
+    {
+      "file": "transfer/weekly_metrics.csv",
+      "rows": 500,
+      "columns": 10,
+      "max_abs_numeric_difference": 1.3301859613790157e-14
+    }
+  ],
+  "fresh_official_no_private_reference_comparisons": [
+    {
+      "file": "baseline/calibration_by_state.csv",
+      "rows": 4,
+      "columns": 4,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "baseline/metrics_A_BASE.csv",
+      "rows": 1,
+      "columns": 9,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "baseline/metrics_by_week.csv",
+      "rows": 25,
+      "columns": 11,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "baseline/predictions_A_BASE.csv",
+      "rows": 8627,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "baseline/row_diagnostics.csv",
+      "rows": 5,
+      "columns": 4,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "baseline/transition_counts.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "baseline/transition_probabilities.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "data/assessment_schedule.csv",
+      "rows": 13,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "data/prediction_samples.csv",
+      "rows": 42674,
+      "columns": 7,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "data/student_metadata_reproduction.csv",
+      "rows": 2365,
+      "columns": 11,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "data/student_split.csv",
+      "rows": 2339,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "data/student_weekly_states.csv",
+      "rows": 68585,
+      "columns": 12,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "data/transition_samples.csv",
+      "rows": 47284,
+      "columns": 7,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "data/week_calendar.csv",
+      "rows": 29,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/key_transitions.csv",
+      "rows": 16,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/metrics_B_DEADLINE.csv",
+      "rows": 1,
+      "columns": 9,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/predictions_B_DEADLINE.csv",
+      "rows": 8627,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/risk_by_origin_state.csv",
+      "rows": 100,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/row_diagnostics.csv",
+      "rows": 10,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/transition_counts_deadline.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/transition_counts_ordinary.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/transition_probabilities_deadline.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/transition_probabilities_ordinary.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "deadline/weekly_comparison.csv",
+      "rows": 25,
+      "columns": 10,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "hazard/conditional_activity_matrix.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "hazard/fold_metrics.csv",
+      "rows": 20,
+      "columns": 11,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "hazard/hazard_coefficients.csv",
+      "rows": 13,
+      "columns": 3,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "hazard/metrics.csv",
+      "rows": 8,
+      "columns": 12,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "hazard/paired_comparisons_2013J.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "hazard/predictions_2013J_transfer.csv",
+      "rows": 175256,
+      "columns": 7,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "hazard/predictions_cross_validation.csv",
+      "rows": 136188,
+      "columns": 8,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "hazard/weekly_hazards_2013J.csv",
+      "rows": 464,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "hazard/weekly_metrics.csv",
+      "rows": 200,
+      "columns": 11,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/metrics_by_week.csv",
+      "rows": 25,
+      "columns": 11,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/metrics_INACTIVITY.csv",
+      "rows": 1,
+      "columns": 9,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/predictions_INACTIVITY.csv",
+      "rows": 8627,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/recovery_withdrawal_by_inactivity.csv",
+      "rows": 3,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/robustness_by_group.csv",
+      "rows": 6,
+      "columns": 8,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/row_diagnostics.csv",
+      "rows": 7,
+      "columns": 4,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/subgroup_00_risk_by_inactivity.csv",
+      "rows": 3,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/transition_counts.csv",
+      "rows": 7,
+      "columns": 8,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "inactivity/transition_probabilities.csv",
+      "rows": 7,
+      "columns": 8,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "multicohort/cohort_audit.csv",
+      "rows": 22,
+      "columns": 16,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "multicohort/metrics_2014J.csv",
+      "rows": 28,
+      "columns": 10,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "multicohort/predictions_2014J.csv",
+      "rows": 181967,
+      "columns": 12,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "multicohort/validation_by_cohort.csv",
+      "rows": 54,
+      "columns": 4,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "multicohort/validation_metrics.csv",
+      "rows": 9,
+      "columns": 4,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "multicohort/weekly_metrics_2014J.csv",
+      "rows": 700,
+      "columns": 11,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/audit/foreign_key_audit.csv",
+      "rows": 10,
+      "columns": 3,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/audit/raw_table_audit.csv",
+      "rows": 7,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/audit/raw_table_schema.csv",
+      "rows": 43,
+      "columns": 4,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/audit/selected_table_counts.csv",
+      "rows": 7,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/excluded_rare_state_students.csv",
+      "rows": 6,
+      "columns": 1,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P1/absorption_probabilities.csv",
+      "rows": 4,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P1/expected_absorption_time.csv",
+      "rows": 4,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P1/N.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P1/Q.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P1/R.csv",
+      "rows": 4,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P1/transition_counts.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P1/transition_probabilities.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P2/absorption_probabilities.csv",
+      "rows": 4,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P2/expected_absorption_time.csv",
+      "rows": 4,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P2/N.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P2/Q.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P2/R.csv",
+      "rows": 4,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P2/transition_counts.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P2/transition_probabilities.csv",
+      "rows": 5,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P3/absorption_probabilities.csv",
+      "rows": 3,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P3/expected_absorption_time.csv",
+      "rows": 3,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P3/N.csv",
+      "rows": 3,
+      "columns": 4,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P3/Q.csv",
+      "rows": 3,
+      "columns": 4,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P3/R.csv",
+      "rows": 3,
+      "columns": 2,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P3/transition_counts.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/P3/transition_probabilities.csv",
+      "rows": 4,
+      "columns": 5,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "reproduction/state_frequencies.csv",
+      "rows": 21,
+      "columns": 3,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "run/quality_checks.csv",
+      "rows": 42,
+      "columns": 3,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "transfer/metrics.csv",
+      "rows": 20,
+      "columns": 9,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "transfer/paired_comparisons.csv",
+      "rows": 16,
+      "columns": 6,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "transfer/predictions_2013B.csv",
+      "rows": 32096,
+      "columns": 15,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "transfer/predictions_2014B.csv",
+      "rows": 28188,
+      "columns": 15,
+      "max_abs_numeric_difference": 0.0
+    },
+    {
+      "file": "transfer/weekly_metrics.csv",
+      "rows": 500,
+      "columns": 10,
+      "max_abs_numeric_difference": 0.0
+    }
+  ],
+  "fresh_reference_comparison_status": "NOT_RUN",
+  "source_comparison": {
+    "author_web": {
+      "checks": 165,
+      "matches": 164
+    },
+    "paper": {
+      "checks": 77,
+      "matches": 67
+    },
+    "slides": {
+      "checks": 66,
+      "matches": 66
+    }
+  },
+  "unit_tests_passed": 14,
+  "runtime_quality_checks_passed": 42,
+  "notes": "Same Windows/Python 3.12.4 runtime. Timing/manifests/PNG bytes are not compared. Figures were visually reviewed. Raw course and official tables are semantically equal. No claim of independent peer review or tested cross-platform equality."
+}

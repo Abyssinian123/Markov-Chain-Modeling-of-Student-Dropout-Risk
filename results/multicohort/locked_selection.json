@@ -1,0 +1,7 @@
+{
+  "candidate_id": "linear_0.50",
+  "shape": "linear",
+  "lambda": 0.5,
+  "macro_brier": 0.02851939550171276,
+  "baseline_macro_brier": 0.02853122447674011
+}

@@ -1,0 +1,2 @@
+model_id,n_students,n_samples,n_positive,observed_rate,mean_predicted_risk,brier_score,student_weighted_brier,delta_brier
+B_DEADLINE,426,8627,321,0.037208763185348326,0.048512920053921146,0.03574289963768762,0.16765937580724302,0.0001795820039943788

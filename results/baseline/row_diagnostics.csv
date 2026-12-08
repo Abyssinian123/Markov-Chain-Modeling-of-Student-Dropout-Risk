@@ -1,0 +1,6 @@
+state_from,observed_transitions,fallback,fixed_absorbing
+00,8803,False,False
+0E,21666,False,False
+EE,6136,False,False
+AE,1125,False,False
+Withdrawn,0,False,True

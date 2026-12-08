@@ -1,0 +1,182 @@
+{
+  "protocol_sha256": "99ae3ab13fd2ece6381e79fe11d6c29c070cabc80a0f45e19f1959c8c1cb4356",
+  "previous_protocol_sha256": "256b3788b95e9518f16e6418aa4fcffacbe10e7843c8f5857f9365ab930918da",
+  "previous_runner_sha256": "ccda79c35001695d6af5634876160996f0dd6d0ee3fbd0f3ee79d562bdc541b2",
+  "input_sha256": {
+    "outputs/run/run_manifest.json": "2e20208752ac69aa750b7e5db2dd03761a96023dc66b812760b0e74485587230",
+    "outputs/data/transition_samples.csv": "1348237758e8e4a4064264cfdaaf9533ed3a0c0dec84b8b25310f1c97c3b2672",
+    "outputs/data/prediction_samples.csv": "ab53f28152f06099e52acbf6a2e967b6231c6e6b75814652dc485c5014b38ae1",
+    "outputs/data/week_calendar.csv": "6049868ae36f691e1592817f27157cdb28926a5a8a43486b3652be568561cfff",
+    "outputs/data/student_metadata_reproduction.csv": "76712d9429e9a6f5d2baa69d85a734b39ca12c4ff3457dfeff2dcc629aaff0c0",
+    "outputs/baseline/transition_probabilities.csv": "ba69098abb9008142f3f2e743b6a381c11773ff6ad9310576f854fc16a28c30d",
+    "data/raw/courses.csv": "4f16eee7454b15e109b0a21a0e43be820e6846ed6f9301bb7feb5ab5ad737a75",
+    "data/raw/assessments.csv": "8cc738fb88ad760571d6f2a23059bfee0ffcae3bcd830514c9cbd5c6d5a046f1",
+    "data/raw/studentInfo.csv": "7e6f3e474a5eee00639d2a414a6c7e928745823c2d2c2563ca1780145f99b0d6",
+    "data/raw/studentRegistration.csv": "0d32676285372aaf2e7a80304e5b274b4fba24313e2ca4c04317225e1ec90170",
+    "data/raw/vle.csv": "d1b28303dea802ad87b4484e1196e878e06824850b9a4fe8aa34693439fe87e9",
+    "data/raw/studentVle.csv": "52668253d876c5becbcb72185977152700cecab2942aca807fecc3dd54b937f0"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "sklearn": "1.8.0"
+  },
+  "pooled_n_training_students": 3598,
+  "pooled_n_transitions": 86390,
+  "cohorts": {
+    "2014J": {
+      "n_training_students": 1689,
+      "n_transitions": 37730
+    },
+    "2013J": {
+      "code_module": "FFF",
+      "code_presentation": "2013J",
+      "course_length_days": 268,
+      "n_registered": 2283,
+      "n_overlap_excluded": 117,
+      "n_bad_dates_excluded": 5,
+      "n_missing_registration_after_overlap": 1,
+      "n_withdrawal_date_conflicts_after_overlap": 4,
+      "n_eligible": 2161,
+      "n_students_with_predictions": 1909,
+      "n_predictions": 43814,
+      "n_positive": 1101,
+      "n_transitions": 48660,
+      "n_vle_log_rows": 1172101,
+      "n_vle_resources": 529,
+      "last_planned_week": 29,
+      "deadline_days": [
+        19,
+        47,
+        96,
+        131,
+        173
+      ],
+      "deadline_weeks": [
+        3,
+        7,
+        14,
+        19,
+        25
+      ],
+      "deadline_window_weeks": 1,
+      "phase_deadline_weeks": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20,
+        24,
+        25,
+        26
+      ]
+    },
+    "2014B": {
+      "code_module": "FFF",
+      "code_presentation": "2014B",
+      "course_length_days": 241,
+      "n_registered": 1500,
+      "n_overlap_excluded": 134,
+      "n_bad_dates_excluded": 6,
+      "n_missing_registration_after_overlap": 5,
+      "n_withdrawal_date_conflicts_after_overlap": 1,
+      "n_eligible": 1360,
+      "n_students_with_predictions": 1226,
+      "n_predictions": 28188,
+      "n_positive": 725,
+      "n_transitions": 31288,
+      "n_vle_log_rows": 685274,
+      "n_vle_resources": 478,
+      "last_planned_week": 29,
+      "deadline_days": [
+        24,
+        52,
+        87,
+        129,
+        171
+      ],
+      "deadline_weeks": [
+        4,
+        8,
+        13,
+        19,
+        25
+      ],
+      "deadline_window_weeks": 1,
+      "phase_deadline_weeks": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        18,
+        19,
+        20,
+        24,
+        25,
+        26
+      ]
+    },
+    "2013B": {
+      "code_module": "FFF",
+      "code_presentation": "2013B",
+      "course_length_days": 240,
+      "n_registered": 1614,
+      "n_overlap_excluded": 114,
+      "n_bad_dates_excluded": 3,
+      "n_missing_registration_after_overlap": 3,
+      "n_withdrawal_date_conflicts_after_overlap": 0,
+      "n_eligible": 1497,
+      "n_students_with_predictions": 1424,
+      "n_predictions": 32096,
+      "n_positive": 833,
+      "n_transitions": 35682,
+      "n_vle_log_rows": 946765,
+      "n_vle_resources": 508,
+      "last_planned_week": 4,
+      "deadline_days": [
+        19,
+        47,
+        89,
+        131,
+        166
+      ],
+      "deadline_weeks": [
+        3,
+        7,
+        13,
+        19,
+        24
+      ],
+      "deadline_window_weeks": 1,
+      "phase_deadline_weeks": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        12,
+        13,
+        14,
+        18,
+        19,
+        20,
+        23,
+        24,
+        25
+      ]
+    }
+  }
+}

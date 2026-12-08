@@ -1,0 +1,49 @@
+{
+  "selected_candidate": "linear_0.50",
+  "selected": {
+    "candidate_id": "linear_0.50",
+    "shape": "linear",
+    "lambda": 0.5,
+    "macro_brier": 0.02851939550171276,
+    "baseline_macro_brier": 0.02853122447674011
+  },
+  "n_selection_train_cohorts": 9,
+  "n_train_cohorts": 15,
+  "n_train_transitions": 451806,
+  "n_fff_training_cohorts": 3,
+  "n_fff_training_transitions": 118229,
+  "n_validation_cohorts": 6,
+  "n_final_cohorts": 7,
+  "primary_n_cohorts": 6,
+  "primary_n_students": 6396,
+  "primary_n_origins": 143812,
+  "primary_macro_scores": {
+    "A_FFF_HIST": 0.027565023174176504,
+    "A_MULTI": 0.02760423726704291,
+    "TIME_FFF_HIST": 0.027507862689744377,
+    "TIME_MULTI": 0.027550258390985075
+  },
+  "primary_macro_delta": -5.397887605782657e-05,
+  "primary_macro_ci": [
+    -6.962763936238974e-05,
+    -3.8244427524733675e-05
+  ],
+  "primary_n_improved": 5,
+  "supplementary_breadth_delta": 4.239570124070328e-05,
+  "supplementary_breadth_ci": [
+    1.3367712352224135e-05,
+    7.307317300689311e-05
+  ],
+  "protocol_sha256": "61659c354729accd89aec8b0c8c5513d790cebb910102f8b3f19d923249bb2ee",
+  "software": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "sklearn": "1.8.0"
+  },
+  "inputs_sha256": {
+    "courses.csv": "4f16eee7454b15e109b0a21a0e43be820e6846ed6f9301bb7feb5ab5ad737a75",
+    "studentInfo.csv": "7e6f3e474a5eee00639d2a414a6c7e928745823c2d2c2563ca1780145f99b0d6",
+    "studentRegistration.csv": "0d32676285372aaf2e7a80304e5b274b4fba24313e2ca4c04317225e1ec90170",
+    "studentVle.csv": "52668253d876c5becbcb72185977152700cecab2942aca807fecc3dd54b937f0"
+  }
+}

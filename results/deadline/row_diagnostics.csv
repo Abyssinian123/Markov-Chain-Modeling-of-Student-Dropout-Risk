@@ -1,0 +1,11 @@
+phase,state_from,n_origin,fallback_to_A,fixed_absorbing
+deadline,00,3844,False,False
+deadline,0E,11152,False,False
+deadline,EE,2933,False,False
+deadline,AE,1104,False,False
+deadline,Withdrawn,0,False,True
+ordinary,00,4959,False,False
+ordinary,0E,10514,False,False
+ordinary,EE,3203,False,False
+ordinary,AE,21,False,False
+ordinary,Withdrawn,0,False,True

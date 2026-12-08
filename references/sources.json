@@ -1,0 +1,17 @@
+{
+  "paper": {
+    "url": "https://oro.open.ac.uk/58622/8/drop_out_modeling_final_submission.pdf",
+    "local_name": "paper.pdf",
+    "sha256": "8bf84e0b5226f907dbefb5ba42aa9f4870b6122154bd26560d13486eeace4b66"
+  },
+  "author_notes": {
+    "url": "https://people.ciirc.cvut.cz/~kuziljak/post/2018_04_12_student_behaviour_analysis/",
+    "local_name": "original_R_analysis.html",
+    "sha256": "6dcc280407b6fb5b60761268ea397a2c3dd0f90f585ffc978ce4a0b28b7c8822"
+  },
+  "slides": {
+    "url": "https://jakubkuzilek.github.io/presentations/ectel2018/drop_out_modelling_presentation.html",
+    "local_name": "original_slides.html",
+    "sha256": "a5166c060ca8d79c252343945dd71941c344535eefd32128cac1ada5cecdc3f2"
+  }
+}

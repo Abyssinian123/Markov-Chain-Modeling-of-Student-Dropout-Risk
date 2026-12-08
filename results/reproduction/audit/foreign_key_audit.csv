@@ -1,0 +1,11 @@
+relation,keys,orphan_rows
+assessments -> courses,code_module + code_presentation,0
+vle -> courses,code_module + code_presentation,0
+studentInfo -> courses,code_module + code_presentation,0
+studentRegistration -> courses,code_module + code_presentation,0
+studentRegistration -> studentInfo,code_module + code_presentation + id_student,0
+studentAssessment -> assessments,id_assessment,0
+studentAssessment (assessment course) -> studentInfo,code_module + code_presentation + id_student,0
+studentVle -> student,composite course keys,0
+studentVle -> site,composite course keys,0
+studentVle -> course,composite course keys,0

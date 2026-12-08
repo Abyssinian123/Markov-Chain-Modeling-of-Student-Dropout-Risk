@@ -1,0 +1,21 @@
+# Raw/derived student records and privately obtained reference copies
+data/raw/*
+!data/raw/.gitkeep
+references/private/
+outputs/
+.cache/
+tmp/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.DS_Store
+Thumbs.db
+*.log

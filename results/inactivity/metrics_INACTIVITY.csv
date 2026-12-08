@@ -1,0 +1,2 @@
+model_id,n_students,n_samples,n_positive,observed_rate,mean_predicted_risk,brier_score,student_weighted_brier,delta_brier
+INACTIVITY,426,8627,321,0.037208763185348326,0.048651159912464742,0.035654614631927081,0.16574567494809436,9.1296998233840465e-05
