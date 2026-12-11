@@ -12,6 +12,17 @@ OULAD creators: **Jakub Kuzilek, Martin Hlosta, Zdenek Zdrahal**. Source: [UCI d
 
 Raw records are obtained separately. Published tables and charts under `results/` are derived by aggregating weekly behavior, reconstructing states, fitting Markov/hazard models and summarizing errors. These adaptations are by this repository's contributors; results do not imply the data creators endorse them. Data-derived CSV/JSON/PNG outputs are provided under CC BY 4.0, with attribution to the OULAD creators and this implementation. Please retain these notices and identify further changes.
 
+## Supplied classroom prototype
+
+`demos/study-guardian/index.html` is a user-supplied standalone classroom prototype,
+preserved verbatim. Its synthetic students and teaching matrix are distinguished
+from the embedded OULAD-derived course calendar and A/B aggregate model outputs in
+the [demo provenance notes](demos/study-guardian/README.md). OULAD attribution and
+CC BY 4.0 continue to apply to those embedded data-derived values; the MIT software
+license does not relicense the dataset. Retain this notice and the demo notes when
+redistributing the standalone file. Its interface simulations do not establish
+intervention effectiveness or imply author or university endorsement.
+
 ## Repository license scope
 
 The existing MIT LICENSE (Copyright 2026 Shaira Li) applies to original repository software and original explanatory documentation. It does not override third-party rights or convert the dataset to MIT. Third-party packages retain their own licenses. This notice records the publication boundaries; it does not claim new permission to distribute excluded source materials.

@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学迹守护 · 在线学习状态与提醒演示</title>
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --primary: #00529B;
+      --primary-dark: #0A3161;
+      --primary-light: #EFF6FF;
+      --primary-border: #BFDBFE;
+      --text-main: #0F172A;
+      --text-sub: #475569;
+      --text-muted: #94A3B8;
+      --border-light: #E2E8F0;
+      --green: #10B981;
+      --green-bg: #ECFDF5;
+      --green-border: #A7F3D0;
+      --green-text: #065F46;
+      --amber: #F59E0B;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --amber-text: #92400E;
+      --red: #EF4444;
+      --red-bg: #FEF2F2;
+      --red-border: #FECACA;
+      --red-text: #991B1B;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px -2px rgba(10, 49, 97, 0.07), 0 2px 6px -1px rgba(10, 49, 97, 0.04);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* 顶部导航栏 */
+    header {
+      background: linear-gradient(135deg, #0A3161 0%, #00529B 55%, #0A3161 100%);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 14px rgba(10, 49, 97, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.22);
+      color: #E0F2FE;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: rgba(224, 242, 254, 0.88);
+      margin-top: 2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: rgba(6, 30, 62, 0.55);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      gap: 4px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      background: transparent;
+      color: #E0F2FE;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    /* 主容器 */
+    main {
+      flex: 1;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .space-y > * + * {
+      margin-top: 18px;
+    }
+
+    /* 通用卡片与网格 */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-md);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 1100px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* 顶部状态监控卡 */
+    .stat-card {
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid transparent;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: #CBD5E1;
+    }
+
+    .stat-card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 82, 155, 0.12);
+    }
+
+    .stat-card.amber-tint {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+      border-color: #FCD34D;
+    }
+
+    .stat-card.red-tint {
+      background: linear-gradient(180deg, #FEF2F2 0%, #FFFFFF 100%);
+      border-color: #FCA5A5;
+    }
+
+    .priority-ribbon {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: #F59E0B;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-bottom-left-radius: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill-green { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+    .pill-blue  { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+    .pill-amber { background: #FEF3C7; color: var(--amber-text); border: 1px solid #FCD34D; }
+    .pill-red   { background: #FEE2E2; color: var(--red-text); border: 1px solid #FCA5A5; }
+    .pill-gray  { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-green { background: var(--green); }
+    .dot-blue  { background: var(--primary); }
+    .dot-amber { background: var(--amber); }
+    .dot-red   { background: var(--red); }
+
+    .stat-num-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .stat-unit {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .stat-desc {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 8px;
+      line-height: 1.48;
+    }
+
+    /* 实时激活动态播报栏 */
+    .live-feed-bar {
+      background: linear-gradient(90deg, #ECFDF5 0%, #EFF6FF 100%);
+      border: 1px solid #A7F3D0;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .live-feed-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .live-badge {
+      background: #059669;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .live-feed-text {
+      font-size: 13px;
+      color: #064E3B;
+    }
+
+    /* 周期控制与校准面板 */
+    .control-panel {
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 980px) {
+      .control-panel { grid-template-columns: 1fr; }
+    }
+
+    .ctrl-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ctrl-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .week-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-amber {
+      background: #D97706;
+      color: #FFFFFF;
+    }
+    .btn-amber:hover { background: #B45309; }
+
+    .btn-soft-blue {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+    .btn-soft-blue:hover { background: #DBEAFE; }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-sub);
+      border-color: #CBD5E1;
+    }
+    .btn-outline:hover { background: #F1F5F9; color: var(--text-main); }
+
+    .btn-green {
+      background: #059669;
+      color: #FFFFFF;
+    }
+    .btn-green:hover { background: #047857; }
+
+    .toggle-group {
+      display: inline-flex;
+      background: #F1F5F9;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+    }
+
+    .toggle-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-sub);
+      transition: all 0.18s ease;
+    }
+
+    .toggle-btn.active {
+      background: #FFFFFF;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toggle-btn.active-deadline {
+      background: #F59E0B;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ctrl-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .ctrl-right { grid-template-columns: 1fr; }
+    }
+
+    .sub-box {
+      border-radius: var(--radius-md);
+      padding: 14px;
+      border: 1px solid var(--border-light);
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sub-box.deadline-active {
+      background: #FFFBEB;
+      border: 2px solid #FBBF24;
+    }
+
+    .sub-box.blue-tint {
+      background: #F0F7FF;
+      border-color: #BFDBFE;
+    }
+
+    .sub-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sub-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .calibration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #DBEAFE;
+      text-align: center;
+    }
+
+    .cal-item {
+      background: #FFFFFF;
+      border: 1px solid #E0F2FE;
+      border-radius: 8px;
+      padding: 5px 4px;
+      font-size: 11px;
+    }
+
+    /* 班级样本追踪表 */
+    .table-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .table-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input {
+      padding: 6px 11px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text-main);
+      outline: none;
+      width: 185px;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(0, 82, 155, 0.12);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    table.data-table th {
+      background: #F8FAFC;
+      padding: 11px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: middle;
+    }
+
+    table.data-table tr:hover td {
+      background: #F8FAFC;
+    }
+
+    table.data-table tr.row-activated td {
+      background: #F0FDF4;
+    }
+
+    .energy-bar-wrap {
+      width: 110px;
+      height: 7px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .energy-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .table-footer {
+      padding: 12px 20px;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    /* 学生端双栏布局 */
+    .student-layout {
+      display: grid;
+      grid-template-columns: 410px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .student-layout { grid-template-columns: 1fr; }
+    }
+
+    .phone-frame {
+      background: #0F172A;
+      border-radius: 38px;
+      padding: 11px;
+      box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.28);
+      border: 3px solid #1E293B;
+      max-width: 395px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .phone-screen {
+      background: #F8FAFC;
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-top {
+      background: linear-gradient(135deg, #0A3161 0%, #00529B 100%);
+      color: #FFFFFF;
+      padding: 16px 18px 20px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+    }
+
+    .phone-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .energy-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ring-box {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nudge-box {
+      background: linear-gradient(90deg, #FFFBEB 0%, #FFF7ED 100%);
+      border: 1px solid #FDE68A;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 12px;
+      color: #78350F;
+    }
+
+    .task-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.2s ease;
+    }
+
+    .task-card:hover {
+      border-color: var(--primary);
+    }
+
+    .task-card.teacher-assigned {
+      background: #EFF6FF;
+      border: 1.5px solid #60A5FA;
+    }
+
+    /* 矩阵引擎热力图 */
+    .engine-layout {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 1060px) {
+      .engine-layout { grid-template-columns: 1fr; }
+    }
+
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    table.matrix-table th,
+    table.matrix-table td {
+      padding: 9px 6px;
+      border: 1px solid #E2E8F0;
+    }
+
+    table.matrix-table tr.clickable-row {
+      cursor: pointer;
+    }
+    table.matrix-table tr.clickable-row:hover {
+      outline: 2px solid var(--primary);
+    }
+
+    /* Toast 提示 */
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 400px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background: #0A3161;
+      color: #FFFFFF;
+      border-left: 4px solid #38BDF8;
+      border-radius: 12px;
+      padding: 12px 15px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      font-size: 12px;
+      transition: all 0.28s ease;
+    }
+
+    .toast-item.success {
+      background: #064E3B;
+      border-left-color: #34D399;
+    }
+
+    footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 28px;
+    }
+  </style>
+<style>
+/* Course-calendar panel uses the shared dashboard's navy and blue palette. */
+[hidden], .hidden { display: none !important; }
+#week-slider { scroll-margin-top: 9rem; }
+
+.course-time {
+  box-sizing: border-box;
+  scroll-margin-top: 9rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid #d7e4f1;
+  border-radius: 1rem;
+  background: #fff;
+  color: #182e46;
+  line-height: 1.5;
+  box-shadow: 0 4px 18px #0a31610b;
+}
+
+.course-time h2, .course-time h3, .course-time p { margin: 0; }
+.course-time h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.24; color: #0a3161; }
+.course-time h3 { font-size: 1rem; font-weight: 700; color: #0a3161; }
+.course-time p { color: #465d73; font-size: .93rem; }
+.course-time-header > div > p:last-child { margin-top: .5rem; }
+.course-time .course-time-kicker { margin-bottom: .35rem; color: #00529b; font-weight: 750; font-size: .84rem; }
+.course-time-header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: space-between; }
+.course-time-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.65rem;
+  padding: .25rem .8rem;
+  border: 1px solid #b9d5f0;
+  border-radius: .55rem;
+  color: #0a4b88;
+  font-size: .88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.course-time-back:hover { background: #edf6ff; }
+
+.course-time-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1rem;
+  margin: 1.15rem 0;
+  padding: .9rem 1rem;
+  border-radius: .75rem;
+  background: #f0f6fc;
+}
+.course-time-controls label { display: grid; gap: .35rem; font-size: .9rem; font-weight: 700; }
+.course-time-controls select {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid #b9cfe4;
+  border-radius: .45rem;
+  background: #fff;
+  padding: .45rem .55rem;
+  color: #17334f;
+  font: inherit;
+  font-weight: 550;
+}
+.course-time :is(select, a, summary):focus-visible { outline: 2px solid #00529b; outline-offset: 3px; }
+.course-time-controls p { grid-column: 1 / -1; font-size: .82rem; }
+.course-time .course-time-origin { color: #0a3161; font-weight: 700; margin-bottom: .55rem; }
+
+.course-time-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .6rem;
+  list-style: none;
+  padding: 0;
+  margin: .5rem 0;
+}
+.course-time-timeline li {
+  display: flex;
+  flex-direction: column;
+  gap: .12rem;
+  border: 1px solid #cddceb;
+  border-radius: .65rem;
+  min-height: 5.85rem;
+  padding: .65rem .7rem;
+  background: #f7fafc;
+  font-size: .87rem;
+}
+.course-time-timeline li strong { font-size: 1rem; }
+.course-time-timeline li small { color: #4f6274; font-size: .77rem; }
+.course-time-timeline .course-time-deadline { background: #fff4da; border-color: #e8c982; color: #784317; }
+.course-time .course-time-explanation { min-height: 1.4rem; margin: .65rem 0; }
+
+.course-time-models, .course-time-evidence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+  margin-top: .7rem;
+}
+.course-time-model, .course-time-evidence > div {
+  border: 1px solid #d4e3f1;
+  border-radius: .7rem;
+  padding: .8rem .9rem;
+  background: #f8fbfe;
+}
+.course-time-model-b { background: #eaf5ff; border-color: #b6d7f4; }
+.course-time-model strong { display: inline-block; margin-top: .16rem; color: #0a3161; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.course-time-evidence { margin-top: 1rem; }
+.course-time-evidence p { margin-top: .3rem; }
+.course-time-evidence strong { color: #00529b; font-variant-numeric: tabular-nums; }
+.course-time-sources { margin-top: 1rem; font-size: .9rem; }
+.course-time-sources summary { cursor: pointer; color: #0a4b88; font-weight: 700; }
+.course-time-sources p { margin: .35rem 0 0; }
+
+@media (max-width: 620px) {
+  .course-time { scroll-margin-top: 8rem; }
+  .course-time-controls, .course-time-evidence { grid-template-columns: 1fr; }
+  .course-time-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+</style>
+<script>window.courseCalendarData = {"label":"FFF/2014J","phases":{"1":"ordinary","2":"ordinary","3":"deadline","4":"deadline","5":"deadline","6":"ordinary","7":"deadline","8":"deadline","9":"deadline","10":"ordinary","11":"ordinary","12":"ordinary","13":"deadline","14":"deadline","15":"deadline","16":"ordinary","17":"ordinary","18":"ordinary","19":"deadline","20":"deadline","21":"deadline","22":"ordinary","23":"ordinary","24":"ordinary","25":"ordinary","26":"ordinary","27":"ordinary","28":"deadline","29":"deadline"},"deadlines":[{"week":4,"day":24,"label":"TMA 1"},{"week":8,"day":52,"label":"TMA 2"},{"week":14,"day":94,"label":"TMA 3"},{"week":20,"day":136,"label":"TMA 4"},{"week":29,"day":199,"label":"TMA 5"}],"risks":{"1":{"00":{"a":0.07521635200223506,"b":0.06727812792486065},"0E":{"a":0.04059733396899704,"b":0.032488143506113294},"EE":{"a":0.04384292434847756,"b":0.04030299670428761},"AE":{"a":0.033750941376267246,"b":0.019132442195345954}},"2":{"00":{"a":0.07521635200223506,"b":0.058678025706044946},"0E":{"a":0.04059733396899704,"b":0.033865953246408856},"EE":{"a":0.04384292434847756,"b":0.0280062408348143},"AE":{"a":0.033750941376267246,"b":0.0255857171217398}},"3":{"00":{"a":0.07521635200223506,"b":0.0605674910669804},"0E":{"a":0.04059733396899704,"b":0.03485075826684215},"EE":{"a":0.04384292434847756,"b":0.029924299368595714},"AE":{"a":0.033750941376267246,"b":0.02706707299280052}},"4":{"00":{"a":0.07521635200223506,"b":0.0627782201447514},"0E":{"a":0.04059733396899704,"b":0.03475711780107267},"EE":{"a":0.04384292434847756,"b":0.030589871666726436},"AE":{"a":0.033750941376267246,"b":0.03227586613537754}},"5":{"00":{"a":0.07521635200223506,"b":0.06727812792486065},"0E":{"a":0.04059733396899704,"b":0.032488143506113294},"EE":{"a":0.04384292434847756,"b":0.04030299670428761},"AE":{"a":0.033750941376267246,"b":0.019132442195345954}},"6":{"00":{"a":0.07521635200223506,"b":0.058678025706044946},"0E":{"a":0.04059733396899704,"b":0.033865953246408856},"EE":{"a":0.04384292434847756,"b":0.0280062408348143},"AE":{"a":0.033750941376267246,"b":0.0255857171217398}},"7":{"00":{"a":0.07521635200223506,"b":0.06707017693331346},"0E":{"a":0.04059733396899704,"b":0.04077006204028219},"EE":{"a":0.04384292434847756,"b":0.0362046707180841},"AE":{"a":0.033750941376267246,"b":0.03338089793386377}},"8":{"00":{"a":0.07521635200223506,"b":0.07827036970436665},"0E":{"a":0.04059733396899704,"b":0.047684150593883194},"EE":{"a":0.04384292434847756,"b":0.044213548130792014},"AE":{"a":0.033750941376267246,"b":0.04684029170212402}},"9":{"00":{"a":0.07521635200223506,"b":0.08798322826868088},"0E":{"a":0.04059733396899704,"b":0.04642258826293707},"EE":{"a":0.04384292434847756,"b":0.05785862180168154},"AE":{"a":0.033750941376267246,"b":0.03381019560594976}},"10":{"00":{"a":0.07521635200223506,"b":0.07878053797244353},"0E":{"a":0.04059733396899704,"b":0.03934904450716996},"EE":{"a":0.04384292434847756,"b":0.05034207659905583},"AE":{"a":0.033750941376267246,"b":0.02688431929698188}},"11":{"00":{"a":0.07521635200223506,"b":0.06727812792486065},"0E":{"a":0.04059733396899704,"b":0.032488143506113294},"EE":{"a":0.04384292434847756,"b":0.04030299670428761},"AE":{"a":0.033750941376267246,"b":0.019132442195345954}},"12":{"00":{"a":0.07521635200223506,"b":0.058678025706044946},"0E":{"a":0.04059733396899704,"b":0.033865953246408856},"EE":{"a":0.04384292434847756,"b":0.0280062408348143},"AE":{"a":0.033750941376267246,"b":0.0255857171217398}},"13":{"00":{"a":0.07521635200223506,"b":0.06707017693331346},"0E":{"a":0.04059733396899704,"b":0.04077006204028219},"EE":{"a":0.04384292434847756,"b":0.0362046707180841},"AE":{"a":0.033750941376267246,"b":0.03338089793386377}},"14":{"00":{"a":0.07521635200223506,"b":0.07827036970436665},"0E":{"a":0.04059733396899704,"b":0.047684150593883194},"EE":{"a":0.04384292434847756,"b":0.044213548130792014},"AE":{"a":0.033750941376267246,"b":0.04684029170212402}},"15":{"00":{"a":0.07521635200223506,"b":0.08798322826868088},"0E":{"a":0.04059733396899704,"b":0.04642258826293707},"EE":{"a":0.04384292434847756,"b":0.05785862180168154},"AE":{"a":0.033750941376267246,"b":0.03381019560594976}},"16":{"00":{"a":0.07521635200223506,"b":0.07878053797244353},"0E":{"a":0.04059733396899704,"b":0.03934904450716996},"EE":{"a":0.04384292434847756,"b":0.05034207659905583},"AE":{"a":0.033750941376267246,"b":0.02688431929698188}},"17":{"00":{"a":0.07521635200223506,"b":0.06727812792486065},"0E":{"a":0.04059733396899704,"b":0.032488143506113294},"EE":{"a":0.04384292434847756,"b":0.04030299670428761},"AE":{"a":0.033750941376267246,"b":0.019132442195345954}},"18":{"00":{"a":0.07521635200223506,"b":0.058678025706044946},"0E":{"a":0.04059733396899704,"b":0.033865953246408856},"EE":{"a":0.04384292434847756,"b":0.0280062408348143},"AE":{"a":0.033750941376267246,"b":0.0255857171217398}},"19":{"00":{"a":0.07521635200223506,"b":0.06707017693331346},"0E":{"a":0.04059733396899704,"b":0.04077006204028219},"EE":{"a":0.04384292434847756,"b":0.0362046707180841},"AE":{"a":0.033750941376267246,"b":0.03338089793386377}},"20":{"00":{"a":0.07521635200223506,"b":0.07827036970436665},"0E":{"a":0.04059733396899704,"b":0.047684150593883194},"EE":{"a":0.04384292434847756,"b":0.044213548130792014},"AE":{"a":0.033750941376267246,"b":0.04684029170212402}},"21":{"00":{"a":0.07521635200223506,"b":0.09493683146704726},"0E":{"a":0.04059733396899704,"b":0.052456785882136016},"EE":{"a":0.04384292434847756,"b":0.06376081122807613},"AE":{"a":0.033750941376267246,"b":0.03963585662244593}},"22":{"00":{"a":0.07521635200223506,"b":0.09493683146704726},"0E":{"a":0.04059733396899704,"b":0.052456785882136016},"EE":{"a":0.04384292434847756,"b":0.06376081122807613},"AE":{"a":0.033750941376267246,"b":0.03963585662244593}},"23":{"00":{"a":0.07521635200223506,"b":0.09493683146704726},"0E":{"a":0.04059733396899704,"b":0.052456785882136016},"EE":{"a":0.04384292434847756,"b":0.06376081122807613},"AE":{"a":0.033750941376267246,"b":0.03963585662244593}},"24":{"00":{"a":0.07521635200223506,"b":0.08798322826868088},"0E":{"a":0.04059733396899704,"b":0.04642258826293707},"EE":{"a":0.04384292434847756,"b":0.05785862180168154},"AE":{"a":0.033750941376267246,"b":0.03381019560594976}},"25":{"00":{"a":0.07521635200223506,"b":0.07878053797244353},"0E":{"a":0.04059733396899704,"b":0.03934904450716996},"EE":{"a":0.04384292434847756,"b":0.05034207659905583},"AE":{"a":0.033750941376267246,"b":0.02688431929698188}}},"recovery":{"deadline":{"rate":0.41467221644120705,"count":1594,"total":3844},"ordinary":{"rate":0.27061907642669897,"count":1342,"total":4959}},"brier":{"a":0.03556331763369324,"b":0.03574289963768762,"students":426,"origins":8627}};</script>
+</head>
+<body>
+
+  <!-- 全局消息提醒容器 -->
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- 顶部导航栏 -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#BAE6FD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-title">学迹守护 · 在线学习状态与提醒演示</span>
+            <span class="brand-badge">SISU 随机过程课程原型</span>
+          </div>
+          <div class="brand-sub">FFF/2014J 作业日历 · B 模型对比与七状态教学模拟</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button id="tab-teacher" class="tab-btn active" onclick="switchView('teacher')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>教师/助教预警端</span>
+        </button>
+        <button id="tab-student" class="tab-btn" onclick="switchView('student')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          <span>学生自助陪伴端</span>
+        </button>
+        <button id="tab-engine" class="tab-btn" onclick="switchView('engine')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line></svg>
+          <span>底层马尔可夫矩阵引擎</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- 视角一：教师/助教预警端 -->
+    <!-- =================================================================== -->
+    <section id="view-teacher" class="space-y">
+      <p class="card" style="padding:12px 16px;font-size:13px;color:var(--text-sub);">本页人数、名单、首次作业标记及周轨迹均为虚构。提醒和打卡在本页模拟联动。真实课程日历与 B 的研究结果见对比面板。</p>
+
+      <!-- 1. 四张状态分层指标卡 -->
+      <div class="grid-4">
+        <div id="card-ACTIVE" class="card stat-card" onclick="setFilter('ACTIVE')">
+          <div class="stat-top">
+            <span class="pill pill-green"><span class="dot dot-green"></span>本周有访问 (AE/EE/0E)</span>
+            <span id="pct-ACTIVE" style="font-size:12px;font-weight:700;color:#059669;">71.4%</span>
+          </div>
+          <div class="stat-num-row">
+            <span id="count-ACTIVE" class="stat-num">1,684</span>
+            <span class="stat-unit">名在读学生</span>
+          </div>
+          <p class="stat-desc">
+            示例状态包括仅访问非计划资源、访问部分计划资源和访问全部计划资源。
+          </p>
+        </div>
+
+        <div id="card-00_1" class="card stat-card" onclick="setFilter('00_1')">
+          <div class="stat-top">
+            <span class="pill pill-blue"><span class="dot dot-blue"></span>无访问 1 周 (00_1)</span>
+            <span id="pct-00_1" style="font-size:12px;font-weight:700;color:#00529B;">13.2%</span>
+          </div>
+          <div class="stat-num-row">
+            <span id="count-00_1" class="stat-num">312</span>
+            <span class="stat-unit">刚休眠 1 周</span>
+          </div>
+          <p class="stat-desc">
+            可按状态筛选虚构名单，查看该情境下的模型估计。
+          </p>
+        </div>
+
+        <div id="card-00_2" class="card stat-card amber-tint" onclick="setFilter('00_2')">
+          <span class="priority-ribbon">PRIORITY</span>
+          <div class="stat-top">
+            <span class="pill pill-amber"><span class="dot dot-amber"></span>无访问 2 周 (00_2)</span>
+            <span id="pct-00_2" style="font-size:12px;font-weight:700;color:#B45309;">7.1%</span>
+          </div>
+          <div class="stat-num-row">
+            <span id="count-00_2" class="stat-num" style="color:#78350F;">168</span>
+            <span class="stat-unit" style="color:#92400E;">连续无访问 2 周</span>
+          </div>
+          <p class="stat-desc" style="color:#78350F;">
+            该组可以演示教师发出提醒，再由学生端确认完成任务。
+          </p>
+        </div>
+
+        <div id="card-00_3plus" class="card stat-card red-tint" onclick="setFilter('00_3plus')">
+          <div class="stat-top">
+            <span class="pill pill-red"><span class="dot dot-red"></span>被动退学高危 (00_3plus)</span>
+            <span id="pct-00_3plus" style="font-size:12px;font-weight:700;color:#B91C1C;">8.3%</span>
+          </div>
+          <div class="stat-num-row">
+            <span id="count-00_3plus" class="stat-num" style="color:#7F1D1D;">195</span>
+            <span class="stat-unit" style="color:#991B1B;">连续 ≥3 周无活动</span>
+          </div>
+          <p class="stat-desc" style="color:#7F1D1D;">
+            持续无访问和正式退课是两个不同状态。
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. 师生双向联动实时播报条（教师端实时感知学生端激活状态） -->
+      <div class="live-feed-bar">
+        <div class="live-feed-left">
+          <span class="live-badge">
+            <span class="dot" style="background:#A7F3D0;"></span>
+            学生端模拟打卡
+          </span>
+          <div id="live-activation-banner" class="live-feed-text">
+            本周已有 <strong id="activated-count-text">0 名</strong>具名虚构学生模拟完成任务。
+            <span id="latest-activity" aria-live="polite"></span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-green" onclick="switchView('student')">前往学生端模拟打卡激活 →</button>
+        </div>
+      </div>
+
+      <!-- 3. 课程周次演化控制器 & 恢复率校准面板 -->
+      <div class="card control-panel">
+        <div class="ctrl-left">
+          <div class="ctrl-header">
+            <span class="section-kicker">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              FFF / 2014J 课程日历
+            </span>
+            <span id="week-badge" class="week-badge">第 10 周</span>
+          </div>
+
+          <div>
+            <div class="slider-labels">
+              <span>第 1 周</span>
+              <span>当前观测周：<strong>第 <span id="week-display">10</span> / 29 周</strong></span>
+              <span>第 29 周</span>
+            </div>
+            <div class="slider-row">
+              <input id="week-slider" aria-label="选择课程周次" type="range" min="1" max="29" value="10" oninput="onWeekSliderChange()" />
+              <button id="next-week-btn" class="btn btn-primary" onclick="stepNextWeek()">推进 +1 周 →</button>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div style="font-size:12px;color:var(--text-sub);">
+              <div id="target-week-phase" aria-live="polite"></div>
+              <div id="course-due-note"></div>
+            </div>
+            <span id="withdrawn-counter-pill" class="pill pill-gray">模拟累计正式退课：<strong style="color:#DC2626;">0</strong> 人</span>
+          </div>
+        </div>
+
+        <div class="ctrl-right">
+          <!-- 左侧诊断框：截止日触达 -->
+          <div id="reach-box" class="sub-box">
+            <div>
+              <div class="sub-box-top">
+                <span id="reach-title" class="sub-box-title">历史恢复访问</span>
+                <span id="revisit-rate-pill" class="pill pill-gray" style="font-size:11px;">—</span>
+              </div>
+              <p id="reach-desc" style="font-size:12px;color:var(--text-sub);margin-top:6px;">
+                按目标周阶段显示 FFF/2014J 的历史恢复访问比例。
+              </p>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="triggerBatchPush()">
+              <span id="batch-push-text">向本周目标样例发送模拟提醒</span>
+            </button>
+          </div>
+
+          <!-- 右侧诊断框：模拟恢复率 vs 实证数据校准 -->
+          <div class="sub-box blue-tint">
+            <div>
+              <div class="sub-box-top">
+                <span class="sub-box-title" style="color:var(--primary-dark);">初始模拟轨迹与 C 历史比例</span>
+                <span id="engine-mode-tag" class="pill pill-blue" style="font-size:11px;">独立对照</span>
+              </div>
+              <p id="engine-mode-desc" style="font-size:11.5px;color:#334155;margin-top:5px;">
+                虚构班级使用新版七状态模拟矩阵与自定义情境规则。下方历史比例来自 C 的另一份结果。
+              </p>
+            </div>
+            <div id="recovery-calibration-strip" class="calibration-grid"></div>
+            <button type="button" class="btn btn-outline" onclick="openCourseComparison()">查看 B 作业截止模型对比</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 班级具体样本追踪表（含学生端激活程度列） -->
+      <div class="card">
+        <div class="table-header">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h2 style="font-size:16px;font-weight:700;">虚构学生的连续状态与任务进度（第 <span id="table-week-num">10</span> 周）</h2>
+              <span id="active-filter-label" class="pill pill-blue">全部追踪样本</span>
+            </div>
+            <p style="font-size:12px;color:var(--text-sub);margin-top:3px;">
+              完整展示 <strong>24 名代表性具名学生</strong>（全班 2,359 人连续仿真样本池）的跨周连续演进、<strong>学生端小程序能量激活度</strong>及双向干预状态。
+            </p>
+          </div>
+
+          <div class="table-tools">
+            <input id="student-search-input" class="search-input" type="text" placeholder="搜索学号或姓名..." oninput="onSearchChange()" />
+            <button class="btn btn-outline" onclick="setFilter('ALL')">全部样本</button>
+            <button class="btn btn-soft-blue" onclick="reseedCohortSimulation()">重新生成蒙特卡洛学期</button>
+            <button class="btn btn-outline" onclick="resetTeacherDemo()">重置初始快照</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>模拟学号 / 姓名</th>
+                <th>首次作业（模拟标记）</th>
+                <th>跨周连续状态演进（上周 → 本周）</th>
+                <th>学生端激活程度（能量环实时同步）</th>
+                <th>4 周退课风险 p̂</th>
+                <th>期望吸收周数 τ</th>
+                <th style="text-align:right;">模拟操作</th>
+              </tr>
+            </thead>
+            <tbody id="student-table-body">
+              <!-- JS 100% 稳定填充 -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <div id="pagination-info">显示第 1–10 条，共 24 名具名虚构样例（模拟班级规模 2,359 人）</div>
+          <div style="display:flex;gap:6px;">
+            <button id="prev-page-btn" class="btn btn-outline" onclick="changePage(-1)">上一页</button>
+            <button id="next-page-btn" class="btn btn-outline" onclick="changePage(1)">下一页</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 视角二：学生自助陪伴端 -->
+    <!-- =================================================================== -->
+    <section id="view-student" class="hidden space-y">
+      <div class="student-layout">
+
+        <!-- 左侧：手机端小程序模拟界面 -->
+        <div>
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-top">
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:#BAE6FD;margin-bottom:8px;">
+                  <span>学迹守护学生端 · 模拟</span>
+                  <span>第 <span id="stu-phone-week">10</span> 周 · OULAD FFF</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <div>
+                    <div style="font-size:12px;color:#E0F2FE;">你好，<strong id="stu-phone-name">林知夏</strong> 👋</div>
+                    <div style="font-size:16px;font-weight:700;margin-top:2px;">本周任务演示指数</div>
+                  </div>
+                  <span id="stu-state-badge" class="pill pill-amber" style="font-size:11px;">00_2 · 休眠第2周</span>
+                </div>
+              </div>
+
+              <div class="phone-body">
+                <!-- 能量环卡片 -->
+                <div class="energy-card">
+                  <div class="ring-box">
+                    <svg width="88" height="88" viewBox="0 0 100 100" style="transform:rotate(-90deg);">
+                      <circle cx="50" cy="50" r="40" stroke="#E2E8F0" stroke-width="10" fill="none" />
+                      <circle id="energy-circle" cx="50" cy="50" r="40" stroke="#F59E0B" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="251.2" stroke-dashoffset="213.5" style="transition:all 0.6s ease;" />
+                    </svg>
+                    <div class="ring-center">
+                      <span id="energy-score" style="font-size:19px;font-weight:800;color:var(--text-main);">15%</span>
+                      <span style="font-size:10px;color:var(--text-muted);">激活能量</span>
+                    </div>
+                  </div>
+                  <div style="flex:1;">
+                    <div id="energy-status-title" style="font-size:13px;font-weight:700;color:#B45309;">即将触及“三周惯性黑洞”</div>
+                    <p id="energy-countdown" style="font-size:11.5px;color:var(--text-sub);margin-top:4px;line-height:1.45;">
+                      查看连续两周无访问的模拟情境。
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 教师端推送专属提示（若老师在教师端推送过任务则自动显现） -->
+                <div id="stu-teacher-push-alert" class="hidden" style="background:#EFF6FF;border:1px solid #93C5FD;border-radius:12px;padding:10px 12px;font-size:11.5px;color:#1E3A8A;">
+                  <strong>📩 收到助教暖心提醒：</strong>老师在后台发现你已连续休眠，为你点亮了专属 3 分钟破冰通道，完成后将立即同步回传激活状态！
+                </div>
+
+                <!-- 概率心理助推提示 -->
+                <div class="nudge-box">
+                  <div style="font-weight:700;margin-bottom:3px;">✨ 学迹概率助推（Nudge）</div>
+                  <p id="nudge-text" style="line-height:1.48;">
+                    选择一个示例任务，可以看到学生端与教师端记录怎样同步。
+                  </p>
+                </div>
+
+                <!-- 3 分钟破冰微任务列表 -->
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+                    <span style="font-size:12px;font-weight:700;color:var(--text-main);">⚡ 3 分钟破冰微任务（点击即实时充能）</span>
+                    <span style="font-size:11px;color:var(--primary);font-weight:600;">低门槛零压力</span>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <div id="task-card-1" class="task-card">
+                      <div>
+                        <div style="font-size:12px;font-weight:700;">浏览精华讨论帖与同学笔记</div>
+                        <div style="font-size:11px;color:var(--text-muted);">预计 2 分钟 · 激活非计划资源 (+50% 能量 → 0E)</div>
+                      </div>
+                      <button class="btn btn-primary" onclick="completeMicroTask('0E', '浏览精华讨论帖', 50)">立即打卡</button>
+                    </div>
+
+                    <div id="task-card-2" class="task-card">
+                      <div>
+                        <div style="font-size:12px;font-weight:700;">查看本周核心概念思维导图</div>
+                        <div style="font-size:11px;color:var(--text-muted);">预计 2 分钟 · 重建学习连接 (+50% 能量 → 0E)</div>
+                      </div>
+                      <button class="btn btn-primary" onclick="completeMicroTask('0E', '查看本周思维导图', 50)">立即打卡</button>
+                    </div>
+
+                    <div id="task-card-3" class="task-card">
+                      <div>
+                        <div style="font-size:12px;font-weight:700;">完成 2 道本周概念自测小测</div>
+                        <div style="font-size:11px;color:var(--text-muted);">预计 3 分钟 · 触达计划内学习 (+70% 能量 → EE)</div>
+                      </div>
+                      <button class="btn btn-green" onclick="completeMicroTask('EE', '完成 2 道概念小测', 70)">挑战打卡</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：模拟登录学生选择器 + 实时激活日志 + 数学原理解析 -->
+        <div class="space-y">
+          <!-- 学生选择器卡片 -->
+          <div class="card" style="padding:18px 20px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <span class="section-kicker">选择虚构学生</span>
+              <button class="btn btn-soft-blue" onclick="switchView('teacher')">切回教师端查看激活度变化 →</button>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <select id="student-selector" onchange="onSelectStudentForPhone()" style="flex:1;min-width:260px;padding:9px 12px;border-radius:10px;border:1px solid #CBD5E1;font-size:13px;font-weight:600;color:var(--text-main);background:#F8FAFC;">
+                <!-- JS 动态填充班级具体样本 -->
+              </select>
+              <div id="quick-student-pills" style="display:flex;gap:6px;flex-wrap:wrap;">
+                <!-- 快捷切换胶囊 -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 实时激活日志 -->
+          <div class="card" style="padding:18px 20px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <h3 style="font-size:15px;font-weight:700;">📡 学生端实时激活事件流（同步回传教师端）</h3>
+              <span id="log-count-badge" class="pill pill-green">已记录 0 条激活事件</span>
+            </div>
+            <div id="activation-log-list" style="display:flex;flex-direction:column;gap:8px;max-height:190px;overflow-y:auto;">
+              <div style="font-size:12px;color:var(--text-muted);padding:10px;background:#F8FAFC;border-radius:8px;">
+                暂无新打卡记录。请在左侧手机界面点击任意“立即打卡”或“挑战打卡”，观察能量环充能及教师端同步更新。
+              </div>
+            </div>
+          </div>
+
+          <!-- 背后的马尔可夫链干预原理实时解析 -->
+          <div class="card" style="padding:18px 20px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <h3 style="font-size:15px;font-weight:700;">按当前模拟状态读取矩阵</h3>
+              <span id="stu-analysis-tag" class="pill pill-amber">当前处于：00_2 状态</span>
+            </div>
+            <p style="font-size:12.5px;color:var(--text-sub);margin-bottom:14px;">
+              左侧按钮模拟任务完成。条件概率来自新版模拟所用七状态矩阵，变化取决于示例起始状态。
+            </p>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div style="background:#F8FAFC;border:1px solid var(--border-light);border-radius:12px;padding:14px;">
+                <div style="font-size:12px;font-weight:700;color:var(--text-sub);margin-bottom:10px;">当前状态下一周转移概率分布</div>
+                <div id="stu-prob-bars" style="display:flex;flex-direction:column;gap:10px;"></div>
+              </div>
+
+              <div style="background:var(--primary-dark);color:#FFFFFF;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                  <div style="font-size:11px;color:#BAE6FD;">当前状态的模型估计</div>
+                  <div id="stu-gain-headline" style="font-size:16px;font-weight:800;margin-top:4px;">单周退课概率</div>
+                  <p id="stu-gain-detail" style="font-size:12px;color:#E0F2FE;margin-top:8px;line-height:1.5;">
+                    点击模拟任务可查看对应的状态转移概率。
+                  </p>
+                </div>
+                <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.18);display:flex;justify-content:space-between;font-size:12px;">
+                  <span style="color:#BAE6FD;">未来 4 周累计退课风险 p̂：</span>
+                  <span id="stu-4w-risk" class="mono" style="font-weight:800;color:#FCD34D;font-size:14px;">6.01%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 视角三：底层马尔可夫矩阵引擎 -->
+    <!-- =================================================================== -->
+    <section id="view-engine" class="hidden space-y">
+      <section class="course-time" id="course-comparison" aria-labelledby="course-time-heading">
+  <div class="course-time-header">
+    <div>
+      <p class="course-time-kicker">B 的作业日历 · FFF/2014J</p>
+      <h2 id="course-time-heading" tabindex="-1">课程时间怎样改变四周预测？</h2>
+      <p>选择一个预测起点和访问状态，查看未来四周的真实作业阶段及两套模型的预测。</p>
+    </div>
+    <a class="course-time-back" href="#week-slider" onclick="switchView('teacher')">回教师端周历</a>
+  </div>
+
+  <div class="course-time-controls">
+    <label for="ab-origin-week">从哪一周开始预测
+      <select id="ab-origin-week" aria-describedby="ab-coverage"></select>
+    </label>
+    <label for="ab-origin-state">学生这周的访问状态
+      <select id="ab-origin-state">
+        <option value="00">本周没有访问</option>
+        <option value="0E">只访问了计划外资源</option>
+        <option value="EE">访问了部分计划资源</option>
+        <option value="AE">访问了全部计划资源</option>
+      </select>
+    </label>
+    <p id="ab-coverage">课程日历显示第 1–29 周，完整的四周预测起点为第 1–25 周。</p>
+  </div>
+
+  <div id="ab-result-region" aria-live="polite" aria-atomic="true">
+    <p id="ab-origin-note" class="course-time-origin"></p>
+    <ol id="ab-timeline" class="course-time-timeline" aria-label="未来四个目标周"></ol>
+    <p id="ab-window-note" class="course-time-explanation"></p>
+    <div id="ab-result-cards" class="course-time-models">
+      <div class="course-time-model">
+        <h3>A 的齐次基线</h3>
+        <p>四步都用同一套转移矩阵</p>
+        <strong id="ab-a-risk">—</strong>
+      </div>
+      <div class="course-time-model course-time-model-b">
+        <h3>B 的截止分段模型</h3>
+        <p>每一步按目标周选对应矩阵</p>
+        <strong id="ab-b-risk">—</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="course-time-evidence">
+    <div>
+      <h3>历史下周回访</h3>
+      <p id="ab-recovery-summary"></p>
+      <p>分母为训练集中这一周没有访问的学生周转移。点开至少一次就算回访。</p>
+    </div>
+    <div>
+      <h3>整组测试集的四周预测误差</h3>
+      <p id="ab-brier-summary"></p>
+      <p id="ab-brier-scope"></p>
+    </div>
+  </div>
+
+  <details class="course-time-sources">
+    <summary>数据口径与出处</summary>
+    <p>截止附近包括 TMA 作业截止周及前后各一周。日数从课程开课日算起。</p>
+    <p>此处使用 A 的访问状态和 B 的截止分段模型。四周风险来自组内已计算的模型输出。同页的七状态计算器对应 C 的连续无访问扩展。</p>
+    <p>课程日历和作业来自 A 的 week_calendar.csv、assessment_schedule.csv。预测、回访和评分来自 risk_by_origin_state.csv、key_transitions.csv、metrics_A_BASE.csv 和 metrics_B_DEADLINE.csv。</p>
+  </details>
+</section>
+
+      <p class="card" style="padding:12px 16px;font-size:13px;color:var(--text-sub);">以下使用新版模拟内置的七状态矩阵。历史 Brier、回访及退课比例按研究口径列为对照。</p>
+      <div class="grid-4">
+        <div class="card" style="padding:16px;">
+          <div style="font-size:12px;color:var(--text-sub);">训练集合法相邻周转移</div>
+          <div style="font-size:24px;font-weight:800;color:var(--primary-dark);margin-top:4px;">37,730 <span style="font-size:12px;font-weight:400;">次</span></div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">OULAD FFF/2014J · 80% 训练集</div>
+        </div>
+        <div class="card" style="padding:16px;">
+          <div style="font-size:12px;color:var(--text-sub);">齐次基线测试集 Brier Score</div>
+          <div class="mono" style="font-size:24px;font-weight:800;color:var(--text-main);margin-top:4px;">0.035563</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">测试集 426 人 · 8,627 个预测起点</div>
+        </div>
+        <div class="card" style="padding:16px;">
+          <div style="font-size:12px;color:var(--text-sub);">扩展模型 (Inactivity) Brier</div>
+          <div class="mono" style="font-size:24px;font-weight:800;color:var(--primary);margin-top:4px;">0.035655</div>
+          <div style="font-size:11px;color:#059669;font-weight:600;margin-top:3px;">个体等权 Brier 改善 −0.000097</div>
+        </div>
+        <div class="card" style="padding:16px;">
+          <div style="font-size:12px;color:var(--text-sub);">00_3plus 自环概率（模拟矩阵）</div>
+          <div class="mono" style="font-size:24px;font-weight:800;color:#DC2626;margin-top:4px;">85.1%</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">连续 3 周无活动即陷入沉默漩涡</div>
+        </div>
+      </div>
+
+      <div class="engine-layout">
+        <!-- 7x7 热力图 -->
+        <div class="card" style="padding:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+            <div>
+              <h2 style="font-size:16px;font-weight:700;">新版模拟所用七状态转移矩阵 P</h2>
+              <p style="font-size:12px;color:var(--text-sub);margin-top:2px;">点击任意瞬态行可同步右侧 4 步累积吸收概率与期望吸收周数计算器</p>
+            </div>
+            <span class="pill pill-blue">左上 3×3 严格阶梯零元结构</span>
+          </div>
+
+          <div class="table-wrap">
+            <table id="matrix-table" class="matrix-table"></table>
+          </div>
+        </div>
+
+        <!-- 右侧实时计算器 -->
+        <div class="space-y">
+          <div class="card" style="padding:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h3 style="font-size:15px;font-weight:700;">模拟矩阵的四步吸收概率与期望周数</h3>
+              <code style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);padding:3px 8px;border-radius:6px;">p̂ = 1 − e_c Q⁴ 1</code>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+              <label for="calc-state-select" style="font-size:12px;font-weight:600;color:var(--text-sub);">初始瞬态 c：</label>
+              <select id="calc-state-select" onchange="runMatrixCalculator()" style="flex:1;padding:7px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:12px;font-weight:700;">
+                <option value="0">00_1（连续无活动 1 周）</option>
+                <option value="1">00_2（连续无活动 2 周）</option>
+                <option value="2" selected>00_3plus（连续无活动 ≥3 周）</option>
+                <option value="3">0E（仅访问非计划资源）</option>
+                <option value="4">EE（部分计划资源 + 其他资源）</option>
+                <option value="5">AE（全部计划资源 + 其他资源）</option>
+              </select>
+            </div>
+
+            <div id="step-probs-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin-bottom:14px;"></div>
+
+            <div style="background:var(--primary-dark);color:#FFFFFF;border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:11px;color:#BAE6FD;">模型计算 4 周退课概率 p̂</div>
+                <div id="calc-4w-result" class="mono" style="font-size:22px;font-weight:800;margin-top:2px;">6.23%</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:11px;color:#BAE6FD;">基本矩阵期望吸收 τ</div>
+                <div id="calc-tau-result" class="mono" style="font-size:18px;font-weight:800;color:#6EE7B7;margin-top:2px;">58.4 周</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:11px;color:#BAE6FD;">C 历史对照</div>
+                <div id="calc-obs-result" class="mono" style="font-size:18px;font-weight:800;color:#FCD34D;margin-top:2px;">8.00%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:18px 20px;">
+            <h3 style="font-size:14px;font-weight:700;margin-bottom:8px;">模拟矩阵概率与 C 历史比例对照</h3>
+            <table class="data-table" style="font-size:12px;">
+              <thead>
+                <tr>
+                  <th>状态亚组</th>
+                  <th>单周注销</th>
+                  <th>次周恢复</th>
+                  <th>4周预测 p̂</th>
+                  <th>C 历史四周比例</th>
+                </tr>
+              </thead>
+              <tbody class="mono" id="c-result-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    上海外国语大学 · 随机过程课程展示原型 | OULAD FFF/2014J 作业日历与研究结果 · 虚构班级模拟
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 新版模拟所用 7×7 转移矩阵
+    // =========================================================================
+    const STATES = ['00_1', '00_2', '00_3plus', '0E', 'EE', 'AE', 'Withdrawn'];
+
+    // 严格遵守：
+    // - 左上 3x3 阶梯零元结构（00_1 不能停留 00_1，只能进 00_2 或恢复；00_2 只能进 00_3plus 或恢复）
+    // - 00_1 恢复总概率 = 0.435 + 0.088 + 0.015 = 0.538 (53.8%)，进 00_2 = 0.452，Withdrawn = 0.010
+    // - 00_2 恢复总概率 = 0.342 + 0.059 + 0.010 = 0.411 (41.1%)，进 00_3plus = 0.576，Withdrawn = 0.013
+    // - 00_3plus 恢复总概率 = 0.112 + 0.017 + 0.003 = 0.132 (13.2%)，锁定 00_3plus = 0.851 (85.1%)，Withdrawn = 0.017
+    // - 0E 粘性 = 0.750 (75.0%)，总活跃留存 = 0.859，单周 Withdrawn = 0.007
+    // - EE 粘性 = 0.820 (82.0%)，若无活动必先进入 00_1 (0.055)
+    // - AE 粘性 = 0.880 (88.0%)，若无活动必先进入 00_1 (0.025)
+    // - Withdrawn 为吸收态 (1.000)
+    const P_MATRIX = [
+      [0.000, 0.452, 0.000, 0.435, 0.088, 0.015, 0.010], // 00_1
+      [0.000, 0.000, 0.576, 0.342, 0.059, 0.010, 0.013], // 00_2
+      [0.000, 0.000, 0.851, 0.112, 0.017, 0.003, 0.017], // 00_3plus
+      [0.134, 0.000, 0.000, 0.750, 0.093, 0.016, 0.007], // 0E
+      [0.055, 0.000, 0.000, 0.092, 0.820, 0.029, 0.004], // EE
+      [0.025, 0.000, 0.000, 0.022, 0.071, 0.880, 0.002], // AE
+      [0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 1.000]  // Withdrawn
+    ];
+
+    const OBSERVED_4W = {
+      '00_1': '6.80%',
+      '00_2': '7.50%',
+      '00_3plus': '8.00%',
+      '0E': '2.65%',
+      'EE': '1.48%',
+      'AE': '0.82%'
+    };
+
+    // 状态对应的学生端初始激活能量百分比
+    const STATE_ENERGY_MAP = {
+      'AE': 100,
+      'EE': 85,
+      '0E': 65,
+      '00_1': 35,
+      '00_2': 15,
+      '00_3plus': 5,
+      'Withdrawn': 0
+    };
+
+    // 计算 k 步吸收概率：p_hat = 1 - e_c * Q^k * 1
+    function getAbsorptionProb(stateIdx, kSteps) {
+      if (stateIdx === 6) return 1.0;
+      let vec = [0, 0, 0, 0, 0, 0];
+      vec[stateIdx] = 1.0;
+      for (let step = 0; step < kSteps; step++) {
+        const nextVec = [0, 0, 0, 0, 0, 0];
+        for (let i = 0; i < 6; i++) {
+          if (vec[i] === 0) continue;
+          for (let j = 0; j < 6; j++) {
+            nextVec[j] += vec[i] * P_MATRIX[i][j];
+          }
+        }
+        vec = nextVec;
+      }
+      const survival = vec.reduce((acc, v) => acc + v, 0);
+      return Math.max(0, Math.min(1, 1 - survival));
+    }
+
+    // 计算基本矩阵 N = (I - Q)^(-1) 的第 stateIdx 行和，即期望吸收周数 tau
+    const absorptionWeeksCache = [];
+    function getExpectedAbsorptionWeeks(stateIdx) {
+      if (stateIdx === 6) return 0;
+      // 累加存活概率，直到剩余影响低于展示精度。
+      if (absorptionWeeksCache[stateIdx] !== undefined) return absorptionWeeksCache[stateIdx];
+      let vec = [0, 0, 0, 0, 0, 0];
+      vec[stateIdx] = 1.0;
+      let tau = 0;
+      for (let step = 0; step < 10000; step++) {
+        const surv = vec.reduce((a, b) => a + b, 0);
+        if (surv < 1e-12) break;
+        tau += surv;
+        const nextVec = [0, 0, 0, 0, 0, 0];
+        for (let i = 0; i < 6; i++) {
+          for (let j = 0; j < 6; j++) {
+            nextVec[j] += vec[i] * P_MATRIX[i][j];
+          }
+        }
+        vec = nextVec;
+      }
+      absorptionWeeksCache[stateIdx] = tau;
+      return tau;
+    }
+
+    // =========================================================================
+    // 2. 全班 2,359 名样本与 24 名具名追踪学生连续 29 周仿真引擎
+    // =========================================================================
+    const COHORT_SIZE = 2359;
+    let currentWeek = 10;
+    let currentFilter = 'ALL';
+    const LAST_WEEK = 29;
+    let searchQuery = '';
+    let currentPage = 1;
+    const PAGE_SIZE = 10;
+
+    // 24 名具体具名虚构样例（包含演示核心角色林知夏、陈默、周予安等）
+    const NAMED_PROFILES = [
+      { id: '20240103', name: '林知夏', tma: false, presetW10: '00_2' },
+      { id: '20240107', name: '陈默',   tma: false, presetW10: '00_3plus' },
+      { id: '20240112', name: '周予安', tma: true,  presetW10: '00_1' },
+      { id: '20240115', name: '沈清禾', tma: true,  presetW10: 'EE' },
+      { id: '20240119', name: '陆星野', tma: false, presetW10: '00_2' },
+      { id: '20240124', name: '苏晚晴', tma: true,  presetW10: 'AE' },
+      { id: '20240128', name: '顾言深', tma: true,  presetW10: '0E' },
+      { id: '20240131', name: '许嘉木', tma: false, presetW10: '00_3plus' },
+      { id: '20240136', name: '唐语桐', tma: true,  presetW10: '00_1' },
+      { id: '20240140', name: '江亦辰', tma: true,  presetW10: 'EE' },
+      { id: '20240145', name: '叶知秋', tma: false, presetW10: '00_2' },
+      { id: '20240149', name: '宋南星', tma: true,  presetW10: '0E' },
+      { id: '20240153', name: '温景然', tma: true,  presetW10: 'AE' },
+      { id: '20240158', name: '程以宁', tma: false, presetW10: '00_1' },
+      { id: '20240162', name: '韩子谦', tma: true,  presetW10: 'EE' },
+      { id: '20240167', name: '谢云舒', tma: false, presetW10: '00_3plus' },
+      { id: '20240171', name: '傅斯年', tma: true,  presetW10: '0E' },
+      { id: '20240176', name: '梁书瑶', tma: true,  presetW10: 'EE' },
+      { id: '20240180', name: '裴若愚', tma: false, presetW10: '00_2' },
+      { id: '20240184', name: '楚明轩', tma: true,  presetW10: 'AE' },
+      { id: '20240189', name: '乔安然', tma: true,  presetW10: '00_1' },
+      { id: '20240193', name: '魏子衿', tma: false, presetW10: '0E' },
+      { id: '20240197', name: '夏侯瑾', tma: true,  presetW10: 'EE' },
+      { id: '20240201', name: '孟思齐', tma: false, presetW10: '00_3plus' }
+    ];
+
+    let simSeed = 20142026;
+    function seededRandom() {
+      simSeed = (simSeed * 1664525 + 1013904223) % 4294967296;
+      return simSeed / 4294967296;
+    }
+
+    function phaseAtWeek(week) {
+      return window.courseCalendarData?.phases?.[String(week)];
+    }
+
+    // 按教学模拟规则抽样。C 模拟矩阵和 B 历史统计各自独立。
+    function sampleNextState(currIdx, targetWeek, hasTMA, continuePreset = false) {
+      if (currIdx === 6) return 6;
+      const row = [...P_MATRIX[currIdx]];
+
+      if (!hasTMA) {
+        if (currIdx >= 3) {
+          const extraInactive = Math.min(row[currIdx], Math.min(0.25, row[0] * 1.35) - row[0]);
+          row[0] += extraInactive;
+          row[currIdx] -= extraInactive;
+        }
+        const baseWithdrawal = row[6];
+        const adjustedWithdrawal = Math.min(0.05, baseWithdrawal * 1.25);
+        const continuingScale = (1 - adjustedWithdrawal) / (1 - baseWithdrawal);
+        for (let state = 0; state < 6; state++) row[state] *= continuingScale;
+        row[6] = adjustedWithdrawal;
+      }
+
+      if (phaseAtWeek(targetWeek) === 'deadline' && currIdx <= 2) {
+        const recovery = row[3] + row[4] + row[5];
+        const followingInactive = currIdx === 0 ? 1 : 2;
+        const extraRecovery = Math.min(Math.min(0.86, recovery * 1.21) - recovery,
+                                       row[followingInactive] * 0.65);
+        row[followingInactive] -= extraRecovery;
+        row[3] += extraRecovery * 0.85;
+        row[4] += extraRecovery * 0.15;
+      }
+
+      const support = continuePreset ? row.slice(0, 6) : row;
+      let remaining = seededRandom() * support.reduce((sum, value) => sum + value, 0);
+      for (let j = 0; j < support.length; j++) {
+        remaining -= support[j];
+        if (remaining < 0) return j;
+      }
+      return support.findLastIndex(value => value > 0);
+    }
+
+    let cohortTrajectories = [];
+    let initialSnapshotTrajectories = [];
+    let activationLogs = [];
+    let selectedPhoneStudentId = '20240103'; // 默认选中林知夏
+
+    let empiricalCheckStats = {
+      '00_1': { total: 0, recovered: 0 },
+      '00_2': { total: 0, recovered: 0 },
+      '00_3plus': { total: 0, recovered: 0 }
+    };
+
+    function generateFullCohort(seedValue, enforceDemoPresets = true) {
+      simSeed = seedValue;
+      const list = [];
+      const stats = {
+        '00_1': { total: 0, recovered: 0 },
+        '00_2': { total: 0, recovered: 0 },
+        '00_3plus': { total: 0, recovered: 0 }
+      };
+
+      for (let i = 0; i < COHORT_SIZE; i++) {
+        const isNamed = i < NAMED_PROFILES.length;
+        const profile = isNamed
+          ? NAMED_PROFILES[i]
+          : { id: `2024${String(1000 + i)}`, name: `样本生_${i + 1}`, tma: seededRandom() > 0.24 };
+
+        const r0 = seededRandom();
+        let w1Idx = 4;
+        if (r0 < 0.13) w1Idx = 0;
+        else if (r0 < 0.56) w1Idx = 3;
+        else if (r0 < 0.86) w1Idx = 4;
+        else w1Idx = 5;
+
+        const presetPaths = { '00_2': [3, 0, 1], '00_3plus': [3, 0, 1, 2, 2], '00_1': [4, 0] };
+        const preset = isNamed && enforceDemoPresets && profile.presetW10
+          ? presetPaths[profile.presetW10] || [STATES.indexOf(profile.presetW10)]
+          : null;
+        const presetStart = preset ? 11 - preset.length : 0;
+        const statesByWeek = [w1Idx];
+        for (let targetWeek = 2; targetWeek <= LAST_WEEK; targetWeek++) {
+          if (preset && targetWeek >= presetStart && targetWeek <= 10) {
+            statesByWeek.push(preset[targetWeek - presetStart]);
+          } else {
+            statesByWeek.push(sampleNextState(statesByWeek.at(-1), targetWeek, profile.tma,
+                                             Boolean(preset && targetWeek < presetStart)));
+          }
+        }
+
+        // 统计全学期无活动状态次周恢复比例
+        for (let w = 1; w < LAST_WEEK; w++) {
+          const prevIdx = statesByWeek[w - 1];
+          const nextIdx = statesByWeek[w];
+          if (prevIdx <= 2) {
+            const stName = STATES[prevIdx];
+            stats[stName].total += 1;
+            if (nextIdx >= 3 && nextIdx <= 5) {
+              stats[stName].recovered += 1;
+            }
+          }
+        }
+
+        const w10State = STATES[statesByWeek[9]];
+        list.push({
+          ...profile,
+          isNamed,
+          states: statesByWeek,
+          energy: STATE_ENERGY_MAP[w10State],
+          studentActivated: false,       // 是否在学生端主动打卡激活
+          activatedTaskName: '',         // 完成的微任务名称
+          teacherPushed: false,          // 教师端是否已推送破冰任务
+          engagementByWeek: {}
+        });
+      }
+
+      cohortTrajectories = list;
+      initialSnapshotTrajectories = JSON.parse(JSON.stringify(list));
+      empiricalCheckStats = stats;
+      activationLogs = [];
+    }
+
+    function showToast(title, message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `toast-item ${type === 'success' ? 'success' : ''}`;
+      el.innerHTML = `<div style="font-weight:700;margin-bottom:2px;">${title}</div><div style="opacity:0.92;line-height:1.45;">${message}</div>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 280);
+      }, 4000);
+    }
+
+    // =========================================================================
+    // 3. 顶部视角切换
+    // =========================================================================
+    function switchView(viewName) {
+      ['teacher', 'student', 'engine'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+        document.getElementById(`tab-${v}`).classList.toggle('active', v === viewName);
+      });
+      if (viewName === 'student') {
+        populateStudentSelector();
+        renderStudentPhoneView();
+      } else if (viewName === 'teacher') {
+        refreshTeacherDashboard();
+      }
+    }
+
+    // =========================================================================
+    // 4. 教师端渲染与双向交互逻辑
+    // =========================================================================
+    function getWeekCounts(weekNum) {
+      const wIdx = weekNum - 1;
+      const counts = { ACTIVE: 0, '00_1': 0, '00_2': 0, '00_3plus': 0, Withdrawn: 0, activatedNamed: 0 };
+      cohortTrajectories.forEach(stu => {
+        const st = STATES[stu.states[wIdx]];
+        if (st === '0E' || st === 'EE' || st === 'AE') counts.ACTIVE++;
+        else if (st === '00_1') counts['00_1']++;
+        else if (st === '00_2') counts['00_2']++;
+        else if (st === '00_3plus') counts['00_3plus']++;
+        else if (st === 'Withdrawn') counts.Withdrawn++;
+        if (stu.isNamed && stu.studentActivated) counts.activatedNamed++;
+      });
+      return counts;
+    }
+
+    function updateCountsUI() {
+      const counts = getWeekCounts(currentWeek);
+      document.getElementById('count-ACTIVE').textContent = counts.ACTIVE.toLocaleString();
+      document.getElementById('count-00_1').textContent = counts['00_1'].toLocaleString();
+      document.getElementById('count-00_2').textContent = counts['00_2'].toLocaleString();
+      document.getElementById('count-00_3plus').textContent = counts['00_3plus'].toLocaleString();
+
+      document.getElementById('pct-ACTIVE').textContent = ((counts.ACTIVE / COHORT_SIZE) * 100).toFixed(1) + '%';
+      document.getElementById('pct-00_1').textContent = ((counts['00_1'] / COHORT_SIZE) * 100).toFixed(1) + '%';
+      document.getElementById('pct-00_2').textContent = ((counts['00_2'] / COHORT_SIZE) * 100).toFixed(1) + '%';
+      document.getElementById('pct-00_3plus').textContent = ((counts['00_3plus'] / COHORT_SIZE) * 100).toFixed(1) + '%';
+
+      document.getElementById('withdrawn-counter-pill').innerHTML =
+        `模拟累计正式退课：<strong style="color:#DC2626;">${counts.Withdrawn}</strong> 人`;
+      document.getElementById('activated-count-text').textContent = `${counts.activatedNamed} 名`;
+    }
+
+    function renderRecoveryCalibrationStrip() {
+      const strip = document.getElementById('recovery-calibration-strip');
+      const items = [
+        { key: '00_1', emp: '53.8%' },
+        { key: '00_2', emp: '41.1%' },
+        { key: '00_3plus', emp: '13.2%' }
+      ];
+      strip.innerHTML = items.map(it => {
+        const st = empiricalCheckStats[it.key];
+        const simPct = st.total > 0 ? ((st.recovered / st.total) * 100).toFixed(1) + '%' : '—';
+        return `
+          <div class="cal-item">
+            <div style="font-weight:700;color:var(--text-main);">${it.key}</div>
+            <div style="color:var(--primary);font-weight:800;">模拟 ${simPct}</div>
+            <div style="font-size:10px;color:var(--text-muted);">C 历史 ${it.emp}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setFilter(filterKey) {
+      currentFilter = filterKey;
+      currentPage = 1;
+      document.querySelectorAll('.stat-card').forEach(c => c.classList.remove('selected'));
+      if (filterKey !== 'ALL') {
+        const card = document.getElementById(`card-${filterKey}`);
+        if (card) card.classList.add('selected');
+      }
+      renderStudentTable();
+    }
+
+    function onSearchChange() {
+      searchQuery = document.getElementById('student-search-input').value.trim().toLowerCase();
+      currentPage = 1;
+      renderStudentTable();
+    }
+
+    function changePage(delta) {
+      currentPage += delta;
+      renderStudentTable();
+    }
+
+    function syncStudentWeek() {
+      for (const student of cohortTrajectories) {
+        const engagement = student.engagementByWeek[currentWeek];
+        student.teacherPushed = Boolean(engagement?.pending);
+        student.studentActivated = Boolean(engagement?.tasks.length);
+        student.activatedTaskName = engagement?.taskTitle || '';
+        student.energy = engagement?.energy ?? STATE_ENERGY_MAP[STATES[student.states[currentWeek - 1]]];
+      }
+    }
+
+    function onWeekSliderChange() {
+      const week = Number(document.getElementById('week-slider').value);
+      if (!Number.isInteger(week) || week < 1 || week > LAST_WEEK) return;
+      currentWeek = week;
+      currentPage = 1;
+      syncStudentWeek();
+      document.getElementById('latest-activity').textContent = '';
+      refreshTeacherDashboard();
+    }
+
+    function stepNextWeek() {
+      if (currentWeek >= LAST_WEEK) return;
+      document.getElementById('week-slider').value = String(currentWeek + 1);
+      onWeekSliderChange();
+    }
+
+    const calendarLabels = {ordinary: '普通周', deadline: '截止附近'};
+
+    function updateStageBanner() {
+      const week = currentWeek;
+      const nextWeek = week + 1;
+      const currentPhase = phaseAtWeek(week);
+      const nextPhase = phaseAtWeek(nextWeek);
+      const currentLabel = calendarLabels[currentPhase] || '阶段暂无数据';
+      const targetLabel = calendarLabels[nextPhase];
+      document.getElementById('week-display').textContent = week;
+      document.getElementById('table-week-num').textContent = week;
+      document.getElementById('next-week-btn').disabled = week >= LAST_WEEK;
+      const badge = document.getElementById('week-badge');
+      badge.textContent = `第 ${week} 周 · ${currentLabel}`;
+      badge.style.background = currentPhase === 'deadline' ? '#D97706' : '#00529B';
+      document.getElementById('target-week-phase').textContent = targetLabel
+        ? `下一周是第 ${nextWeek} 周（${targetLabel}）。下周回访按该阶段统计。`
+        : '本周之后没有窗口内的目标周。';
+      const due = window.courseCalendarData?.deadlines?.find(assessment => assessment.week >= week);
+      document.getElementById('course-due-note').textContent = due
+        ? `${due.label} 截止：第 ${due.week} 周（开课第 ${due.day} 天）`
+        : '';
+      document.getElementById('reach-box').className = nextPhase === 'deadline' ? 'sub-box deadline-active' : 'sub-box';
+      const recovery = window.courseCalendarData?.recovery?.[nextPhase];
+      const rate = recovery ? (100 * recovery.rate).toFixed(2) + '%' : '—';
+      const ratePill = document.getElementById('revisit-rate-pill');
+      ratePill.className = nextPhase === 'deadline' ? 'pill pill-amber' : 'pill pill-gray';
+      ratePill.textContent = rate;
+      document.getElementById('reach-desc').textContent = recovery
+        ? `训练样本中，全部 00 状态在目标周恢复平台访问的历史比例为 ${rate}（${recovery.count.toLocaleString()} / ${recovery.total.toLocaleString()} 次转移）。`
+        : '这周没有可比较的下一周历史比例。';
+      window.renderCourseComparison?.(week);
+    }
+
+    function getStateBadgeHTML(state) {
+      const map = {
+        'AE': '<span class="pill pill-green" style="font-size:11px;">AE · 全量完成</span>',
+        'EE': '<span class="pill pill-green" style="font-size:11px;">EE · 计划内活跃</span>',
+        '0E': '<span class="pill pill-green" style="font-size:11px;">0E · 活跃探索</span>',
+        '00_1': '<span class="pill pill-blue" style="font-size:11px;">00_1 · 休眠 1 周</span>',
+        '00_2': '<span class="pill pill-amber" style="font-size:11px;">00_2 · 连续无访问 2 周</span>',
+        '00_3plus': '<span class="pill pill-red" style="font-size:11px;">00_3plus · 连续无访问至少 3 周</span>',
+        'Withdrawn': '<span class="pill pill-gray" style="font-size:11px;">Withdrawn · 已正式退课</span>'
+      };
+      return map[state] || state;
+    }
+
+    function renderStudentTable() {
+      const tbody = document.getElementById('student-table-body');
+      const wIdx = currentWeek - 1;
+      const namedCohort = cohortTrajectories.filter(s => s.isNamed);
+
+      const filtered = namedCohort.filter(stu => {
+        const st = STATES[stu.states[wIdx]];
+        const matchFilter =
+          currentFilter === 'ALL' ? true :
+          currentFilter === 'ACTIVE' ? ['AE', 'EE', '0E'].includes(st) :
+          st === currentFilter;
+        const matchSearch =
+          !searchQuery ||
+          stu.name.toLowerCase().includes(searchQuery) ||
+          stu.id.toLowerCase().includes(searchQuery);
+        return matchFilter && matchSearch;
+      });
+
+      const filterNames = {
+        ALL: `全部具名虚构样例 (${filtered.length}人)`,
+        ACTIVE: `本周有访问 (${filtered.length}人)`,
+        '00_1': `无访问 1 周 00_1 (${filtered.length}人)`,
+        '00_2': `无访问 2 周 00_2 (${filtered.length}人)`,
+        '00_3plus': `无访问至少 3 周 00_3plus (${filtered.length}人)`
+      };
+      document.getElementById('active-filter-label').textContent = filterNames[currentFilter] || `追踪样本 (${filtered.length}人)`;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+      document.getElementById('pagination-info').textContent =
+        `显示第 ${filtered.length === 0 ? 0 : startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, filtered.length)} 条，共 ${filtered.length} 名具名虚构样例（模拟班级规模 ${COHORT_SIZE.toLocaleString()} 人）`;
+      document.getElementById('prev-page-btn').disabled = currentPage <= 1;
+      document.getElementById('next-page-btn').disabled = currentPage >= totalPages;
+
+      if (pageItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text-muted);">当前筛选条件下暂无匹配学生，请点击“全部样本”查看。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = pageItems.map(stu => {
+        const currIdx = stu.states[wIdx];
+        const currState = STATES[currIdx];
+        const prevState = wIdx > 0 ? STATES[stu.states[wIdx - 1]] : null;
+
+        let transitionNote = '<span style="font-size:11px;color:var(--text-muted);">第 1 周初始状态</span>';
+        if (prevState) {
+          if (prevState.startsWith('00_') && ['AE', 'EE', '0E'].includes(currState)) {
+            transitionNote = `<span style="font-size:11px;color:#059669;font-weight:700;">上周 ${prevState} → 已成功恢复学习</span>`;
+          } else if (currState.startsWith('00_')) {
+            transitionNote = `<span style="font-size:11px;color:#B45309;">上周 ${prevState} → 连续递进</span>`;
+          } else {
+            transitionNote = `<span style="font-size:11px;color:var(--text-sub);">上周 ${prevState} → 稳步延续</span>`;
+          }
+        }
+
+        // 学生端激活度可视化
+        const energyVal = stu.energy;
+        const barColor = energyVal >= 65 ? '#10B981' : (energyVal >= 35 ? '#00529B' : (energyVal >= 15 ? '#F59E0B' : '#EF4444'));
+        let activationTag = '';
+        if (stu.studentActivated) {
+          activationTag = `<span style="font-size:11px;font-weight:700;color:#059669;">✨ 已自主破冰激活 · ${energyVal}% (${currState})</span>`;
+        } else if (stu.teacherPushed) {
+          activationTag = `<span style="font-size:11px;font-weight:700;color:#00529B;">📩 教师已推送任务 · 待学生打卡 (${energyVal}%)</span>`;
+        } else if (currState.startsWith('00_')) {
+          activationTag = `<span style="font-size:11px;color:#B45309;font-weight:600;">未激活 · 能量低迷 (${energyVal}%)</span>`;
+        } else if (currState === 'Withdrawn') {
+          activationTag = `<span style="font-size:11px;color:#64748B;">已注销 · 能量归零 (0%)</span>`;
+        } else {
+          activationTag = `<span style="font-size:11px;color:#059669;">常态在线活跃 · ${energyVal}%</span>`;
+        }
+
+        const isWithdrawn = currState === 'Withdrawn';
+        const isInactive = currState.startsWith('00_');
+        const prob4w = isWithdrawn ? '已退课' : currentWeek > LAST_WEEK - 4 ? '窗口外' : (getAbsorptionProb(currIdx, 4) * 100).toFixed(2) + '%';
+        const tauVal = isWithdrawn ? '0.0' : getExpectedAbsorptionWeeks(currIdx).toFixed(1);
+
+        return `
+          <tr class="${stu.studentActivated ? 'row-activated' : ''}">
+            <td>
+              <div style="font-weight:700;color:var(--text-main);">${stu.name}</div>
+              <div class="mono" style="font-size:11px;color:var(--text-muted);">${stu.id}</div>
+            </td>
+            <td>
+              ${stu.tma
+                ? '<span class="pill pill-green" style="font-size:11px;">已交首次作业</span>'
+                : '<span class="pill pill-red" style="font-size:11px;">未交首次作业</span>'
+              }
+            </td>
+            <td>
+              <div>${getStateBadgeHTML(currState)}</div>
+              <div style="margin-top:4px;">${transitionNote}</div>
+            </td>
+            <td>
+              <div>${activationTag}</div>
+              <div class="energy-bar-wrap">
+                <div class="energy-bar-fill" style="width:${energyVal}%;background:${barColor};"></div>
+              </div>
+              ${stu.activatedTaskName ? `<div style="font-size:10.5px;color:#047857;margin-top:3px;">完成：${stu.activatedTaskName}</div>` : ''}
+            </td>
+            <td class="mono">
+              <strong style="font-size:14px;color:${parseFloat(prob4w) >= 6.0 ? '#DC2626' : '#059669'};">${prob4w}</strong>
+            </td>
+            <td class="mono" style="font-size:12px;">
+              <strong>${tauVal}</strong> 周
+            </td>
+            <td style="text-align:right;">
+              <div style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+                <button class="btn btn-outline" style="padding:5px 9px;font-size:11px;" onclick="openStudentInPhone('${stu.id}')">查看学生端</button>
+                ${isWithdrawn
+                  ? '<span class="pill pill-gray" style="font-size:11px;">已退课（吸收态）</span>'
+                  : isInactive
+                    ? (stu.teacherPushed
+                        ? '<span class="pill pill-blue" style="font-size:11px;">已推送待响应</span>'
+                        : `<button class="btn btn-primary" style="padding:5px 10px;font-size:11px;" onclick="teacherPushTaskToStudent('${stu.id}')">发送模拟提醒</button>`)
+                    : '<span class="pill pill-green" style="font-size:11px;">本周有访问</span>'
+                }
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // 教师端推送破冰任务给单个学生 -> 同步在学生端显示专属任务
+    function rememberReminder(student) {
+      if (student.teacherPushed || student.studentActivated) return false;
+      student.engagementByWeek[currentWeek] = {pending: true, tasks: []};
+      student.teacherPushed = true;
+      return true;
+    }
+
+    function teacherPushTaskToStudent(stuId) {
+      const student = cohortTrajectories.find(item => item.id === stuId);
+      if (!student || student.states[currentWeek - 1] >= 3 || !rememberReminder(student)) return;
+      refreshTeacherDashboard();
+      showToast('已模拟发出提醒',
+        `${student.name} 的手机示例会显示任务提示。可打开学生端模拟完成。`, 'info');
+    }
+
+    function triggerBatchPush() {
+      const isDeadline = phaseAtWeek(currentWeek + 1) === 'deadline';
+      const recipients = cohortTrajectories.filter(student => {
+        const state = student.states[currentWeek - 1];
+        return state === 1 || (isDeadline && state === 2);
+      });
+      const sent = recipients.filter(rememberReminder).length;
+      refreshTeacherDashboard();
+      showToast('批量提醒模拟', `第 ${currentWeek} 周为 ${sent} 名虚构学生记录了待完成提醒。`, 'info');
+    }
+
+    function openStudentInPhone(stuId) {
+      selectedPhoneStudentId = stuId;
+      switchView('student');
+    }
+
+    function refreshTeacherDashboard() {
+      updateCountsUI();
+      updateStageBanner();
+      renderStudentTable();
+    }
+
+    function reseedCohortSimulation() {
+      const seed = Math.floor(Math.random() * 89999999) + 10000000;
+      generateFullCohort(seed, false);
+      syncStudentWeek();
+      document.getElementById('latest-activity').textContent = '';
+      renderActivationLogs();
+      renderRecoveryCalibrationStrip();
+      refreshTeacherDashboard();
+      showToast('已重新生成 2,359 人 × 29 周蒙特卡洛学期样本', '按新版七状态模拟矩阵和情境规则重新生成。', 'info');
+    }
+
+    function resetTeacherDemo() {
+      cohortTrajectories = JSON.parse(JSON.stringify(initialSnapshotTrajectories));
+      activationLogs = [];
+      currentWeek = 10;
+      document.getElementById('week-slider').value = '10';
+      document.getElementById('latest-activity').textContent = '';
+      syncStudentWeek();
+      renderActivationLogs();
+      refreshTeacherDashboard();
+      showToast('演示快照已重置', '已恢复至第 10 周初始连续轨迹快照。', 'info');
+    }
+
+    // =========================================================================
+    // 5. 学生自助陪伴端逻辑（完成微任务 -> 实时更新教师端激活度与轨迹）
+    // =========================================================================
+    function populateStudentSelector() {
+      const sel = document.getElementById('student-selector');
+      const pillsBox = document.getElementById('quick-student-pills');
+      const named = cohortTrajectories.filter(s => s.isNamed);
+      const wIdx = currentWeek - 1;
+
+      sel.innerHTML = named.map(stu => {
+        const st = STATES[stu.states[wIdx]];
+        return `<option value="${stu.id}" ${stu.id === selectedPhoneStudentId ? 'selected' : ''}>${stu.name} (${stu.id}) · 当前状态：${st} · 激活度 ${stu.energy}%</option>`;
+      }).join('');
+
+      // 快捷切换胶囊：优先展示林知夏(00_2)、陈默(00_3plus)、周予安(00_1)
+      const quickIds = ['20240103', '20240107', '20240112'];
+      pillsBox.innerHTML = quickIds.map(id => {
+        const stu = named.find(s => s.id === id);
+        if (!stu) return '';
+        const st = STATES[stu.states[wIdx]];
+        return `<button class="btn ${stu.id === selectedPhoneStudentId ? 'btn-primary' : 'btn-outline'}" style="padding:5px 10px;font-size:11px;" onclick="selectPhoneStudent('${stu.id}')">${stu.name} (${st})</button>`;
+      }).join('');
+    }
+
+    function selectPhoneStudent(stuId) {
+      selectedPhoneStudentId = stuId;
+      populateStudentSelector();
+      renderStudentPhoneView();
+    }
+
+    function onSelectStudentForPhone() {
+      selectedPhoneStudentId = document.getElementById('student-selector').value;
+      populateStudentSelector();
+      renderStudentPhoneView();
+    }
+
+    function renderStudentPhoneView() {
+      const stu = cohortTrajectories.find(s => s.id === selectedPhoneStudentId) || cohortTrajectories[0];
+      const wIdx = currentWeek - 1;
+      const currIdx = stu.states[wIdx];
+      const currState = STATES[currIdx];
+
+      document.getElementById('stu-phone-week').textContent = currentWeek;
+      document.getElementById('stu-phone-name').textContent = stu.name;
+
+      // 教师推送提醒
+      document.getElementById('stu-teacher-push-alert').classList.toggle('hidden', !stu.teacherPushed);
+      ['task-card-1', 'task-card-2', 'task-card-3'].forEach(id => {
+        document.getElementById(id).classList.toggle('teacher-assigned', stu.teacherPushed);
+      });
+
+      // 能量环与状态徽章
+      const energy = stu.energy;
+      const circle = document.getElementById('energy-circle');
+      circle.style.strokeDashoffset = String(251.2 * (1 - energy / 100));
+      document.getElementById('energy-score').textContent = `${energy}%`;
+
+      const badge = document.getElementById('stu-state-badge');
+      const titleEl = document.getElementById('energy-status-title');
+      const countEl = document.getElementById('energy-countdown');
+      const nudgeEl = document.getElementById('nudge-text');
+      const tagEl = document.getElementById('stu-analysis-tag');
+
+      const inactive = currIdx < 3;
+      const withdrawn = currIdx === 6;
+      badge.className = `pill ${withdrawn ? 'pill-gray' : inactive ? 'pill-amber' : 'pill-green'}`;
+      badge.textContent = currState;
+      circle.style.stroke = withdrawn ? '#64748B' : inactive ? '#F59E0B' : '#10B981';
+      titleEl.style.color = withdrawn ? '#64748B' : inactive ? '#B45309' : '#047857';
+      titleEl.textContent = withdrawn ? '已正式退课' : inactive ? '本周未访问平台' : '本周已访问平台';
+      countEl.textContent = `模拟任务指数 ${energy}%`;
+      nudgeEl.textContent = withdrawn
+        ? '此模拟学生已处于退课吸收态。可选择其他学生继续演示。'
+        : '选择一项微任务，查看教师端与学生端的模拟记录。';
+      tagEl.className = badge.className;
+      document.querySelectorAll('#task-card-1 button, #task-card-2 button, #task-card-3 button')
+        .forEach(button => { button.disabled = withdrawn; });
+
+      tagEl.textContent = `当前处于：${currState} 状态（能量 ${energy}%）`;
+
+      // 右侧转移概率条
+      const row = P_MATRIX[currIdx];
+      const recPct = ((row[3] + row[4] + row[5]) * 100).toFixed(1);
+      const stayPct = ((row[0] + row[1] + row[2]) * 100).toFixed(1);
+      const wPct = (row[6] * 100).toFixed(1);
+
+      document.getElementById('stu-prob-bars').innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;">
+            <span>下周保持/恢复学习 (AE/EE/0E)</span>
+            <strong style="color:#059669;">${recPct}%</strong>
+          </div>
+          <div style="width:100%;height:7px;background:#E2E8F0;border-radius:999px;overflow:hidden;">
+            <div style="width:${recPct}%;height:100%;background:#10B981;"></div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;">
+            <span>下周处于无活动状态 (00_*)</span>
+            <strong style="color:#D97706;">${stayPct}%</strong>
+          </div>
+          <div style="width:100%;height:7px;background:#E2E8F0;border-radius:999px;overflow:hidden;">
+            <div style="width:${stayPct}%;height:100%;background:#F59E0B;"></div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;">
+            <span>下周直接正式退课 (Withdrawn)</span>
+            <strong style="color:#DC2626;">${wPct}%</strong>
+          </div>
+          <div style="width:100%;height:7px;background:#E2E8F0;border-radius:999px;overflow:hidden;">
+            <div style="width:${wPct}%;height:100%;background:#EF4444;"></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('stu-4w-risk').textContent = withdrawn
+        ? '已退课'
+        : currentWeek > LAST_WEEK - 4 ? '窗口外' : `${(getAbsorptionProb(currIdx, 4) * 100).toFixed(2)}%`;
+      document.getElementById('stu-gain-headline').textContent = withdrawn
+        ? '当前为退课吸收态' : `单周模型退课概率 ${wPct}%`;
+    }
+
+    // 学生端点击完成破冰微任务 -> 即时更新能量环、状态、未来轨迹及教师端看板
+    function completeMicroTask(targetStateKey, taskTitle, energyDelta) {
+      const student = cohortTrajectories.find(item => item.id === selectedPhoneStudentId);
+      if (!student) return;
+      const index = currentWeek - 1;
+      const oldIndex = student.states[index];
+      if (oldIndex === 6) return;
+      const engagement = student.engagementByWeek[currentWeek] ??= {pending: false, tasks: []};
+      if (engagement.tasks.includes(taskTitle)) {
+        showToast('已模拟完成该任务', '可以尝试当前周的另一项任务。', 'info');
+        return;
+      }
+
+      const newIndex = Math.max(3, oldIndex, STATES.indexOf(targetStateKey));
+      const oldEnergy = student.energy;
+      const newEnergy = Math.min(100, Math.max(STATE_ENERGY_MAP[STATES[newIndex]], oldEnergy + energyDelta));
+      engagement.pending = false;
+      engagement.tasks.push(taskTitle);
+      engagement.taskTitle = taskTitle;
+      engagement.energy = newEnergy;
+      if (newIndex !== oldIndex) {
+        student.states[index] = newIndex;
+        for (let i = index + 1; i < LAST_WEEK; i++) {
+          student.states[i] = sampleNextState(student.states[i - 1], i + 1, student.tma);
+        }
+      }
+      syncStudentWeek();
+
+      const nowTime = new Date().toTimeString().slice(0, 8);
+      const oldState = STATES[oldIndex];
+      const newState = STATES[newIndex];
+      const modelComparison = currentWeek <= LAST_WEEK - 4
+        ? `四周模型估计 ${(100 * getAbsorptionProb(oldIndex, 4)).toFixed(2)}% → ${(100 * getAbsorptionProb(newIndex, 4)).toFixed(2)}%`
+        : '四周起点超出研究窗口';
+      activationLogs.unshift({time: nowTime, week: currentWeek, name: student.name, id: student.id,
+                              oldState, newState, taskTitle, oldEnergy, newEnergy, modelComparison});
+      renderActivationLogs();
+      populateStudentSelector();
+      renderStudentPhoneView();
+      document.getElementById('latest-activity').textContent =
+        `最新记录：${student.name} 模拟完成《${taskTitle}》，状态 ${oldState} → ${newState}。`;
+      refreshTeacherDashboard();
+      showToast('学生端已记录模拟完成', modelComparison, 'success');
+    }
+
+    function renderActivationLogs() {
+      const box = document.getElementById('activation-log-list');
+      document.getElementById('log-count-badge').textContent = `已记录 ${activationLogs.length} 条激活事件`;
+      if (activationLogs.length === 0) {
+        box.textContent = '暂无模拟记录。';
+        return;
+      }
+
+      box.innerHTML = activationLogs.map(log => `
+        <div style="padding:9px 12px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:9px;font-size:12px;">
+          <div style="display:flex;justify-content:space-between;font-weight:700;color:#065F46;">
+            <span>✨ ${log.name} (${log.id}) 完成《${log.taskTitle}》</span>
+            <span class="mono" style="font-size:11px;">${log.time}</span>
+          </div>
+          <div style="color:#047857;margin-top:2px;font-size:11.5px;">
+            状态跃迁：<code>${log.oldState}</code> → <code>${log.newState}</code> · 能量 <strong>${log.oldEnergy}% → ${log.newEnergy}%</strong> · 第 ${log.week} 周 · ${log.modelComparison}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. 底层马尔可夫矩阵引擎视图渲染
+    // =========================================================================
+    function renderMatrixHeatmap() {
+      const table = document.getElementById('matrix-table');
+      let html = `
+        <thead>
+          <tr style="background:#F1F5F9;color:var(--text-main);">
+            <th style="text-align:left;padding-left:10px;">当前状态 \\ 下周</th>
+            ${STATES.map(s => `<th style="${s === 'Withdrawn' ? 'color:#DC2626;' : ''}">${s}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+      `;
+
+      P_MATRIX.forEach((row, rIdx) => {
+        const sName = STATES[rIdx];
+        const rowAttr = rIdx < 6 ? `class="clickable-row" onclick="selectCalcState(${rIdx})"` : 'style="background:#F8FAFC;"';
+        html += `<tr ${rowAttr}>`;
+        html += `<td class="mono" style="text-align:left;padding-left:10px;font-weight:700;background:#F8FAFC;">${sName}</td>`;
+        row.forEach((val, cIdx) => {
+          let bg = '#FFFFFF';
+          let color = '#94A3B8';
+          let weight = '400';
+          if (val >= 0.60) { bg = '#00529B'; color = '#FFFFFF'; weight = '700'; }
+          else if (val >= 0.30) { bg = '#7DD3FC'; color = '#0C4A6E'; weight = '700'; }
+          else if (val >= 0.10) { bg = '#E0F2FE'; color = '#0369A1'; weight = '600'; }
+          else if (val > 0) { bg = '#F0F9FF'; color = '#334155'; weight = '500'; }
+
+          if (cIdx === 6 && val > 0 && val < 1) {
+            bg = '#FEF2F2'; color = '#DC2626'; weight = '700';
+          }
+          html += `<td class="mono" style="background:${bg};color:${color};font-weight:${weight};">${val.toFixed(3)}</td>`;
+        });
+        html += `</tr>`;
+      });
+
+      html += `</tbody>`;
+      table.innerHTML = html;
+    }
+
+    function selectCalcState(idx) {
+      document.getElementById('calc-state-select').value = String(idx);
+      runMatrixCalculator();
+    }
+
+    function renderCComparison() {
+      document.getElementById('c-result-rows').innerHTML = STATES.slice(0, 3).map((state, index) => {
+        const row = P_MATRIX[index];
+        const recovery = row[3] + row[4] + row[5];
+        return `<tr><th scope="row">${state}</th><td>${(100 * row[6]).toFixed(1)}%</td>
+                <td>${(100 * recovery).toFixed(1)}%</td>
+                <td>${(100 * getAbsorptionProb(index, 4)).toFixed(2)}%</td>
+                <td>${OBSERVED_4W[state]}</td></tr>`;
+      }).join('');
+    }
+
+    function runMatrixCalculator() {
+      const idx = parseInt(document.getElementById('calc-state-select').value, 10);
+      const sName = STATES[idx];
+      const grid = document.getElementById('step-probs-grid');
+
+      grid.innerHTML = [1, 2, 3, 4].map(k => {
+        const p = (getAbsorptionProb(idx, k) * 100).toFixed(2);
+        return `
+          <div style="background:#F8FAFC;border:${k === 4 ? '2px solid #00529B' : '1px solid #E2E8F0'};border-radius:10px;padding:8px 4px;">
+            <div style="font-size:11px;color:var(--text-sub);">k = ${k} 周</div>
+            <div class="mono" style="font-size:13px;font-weight:800;color:${k === 4 ? '#00529B' : '#0F172A'};margin-top:2px;">${p}%</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('calc-4w-result').textContent = `${(getAbsorptionProb(idx, 4) * 100).toFixed(2)}%`;
+      document.getElementById('calc-tau-result').textContent = `${getExpectedAbsorptionWeeks(idx).toFixed(1)} 周`;
+      document.getElementById('calc-obs-result').textContent = OBSERVED_4W[sName] || '—';
+    }
+
+    // =========================================================================
+    // 7. 页面初始化（DOMContentLoaded 立即稳定执行，无外部依赖阻塞）
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      generateFullCohort(20142026, true);
+      syncStudentWeek();
+      renderRecoveryCalibrationStrip();
+      refreshTeacherDashboard();
+      populateStudentSelector();
+      renderStudentPhoneView();
+      renderMatrixHeatmap();
+      renderCComparison();
+      runMatrixCalculator();
+    });
+  </script>
+<script>
+(() => {
+  const data = window.courseCalendarData;
+  const weekSlider = document.getElementById("week-slider");
+  const weekSelect = document.getElementById("ab-origin-week");
+  const stateSelect = document.getElementById("ab-origin-state");
+  const timeline = document.getElementById("ab-timeline");
+  const originNote = document.getElementById("ab-origin-note");
+  const windowNote = document.getElementById("ab-window-note");
+  const riskA = document.getElementById("ab-a-risk");
+  const riskB = document.getElementById("ab-b-risk");
+  const firstWeek = Math.min(...Object.keys(data.phases).map(Number));
+  const finalWeek = Math.max(...Object.keys(data.phases).map(Number));
+  const brier = data.brier;
+  const counts = new Intl.NumberFormat("zh-CN");
+  const phaseName = { ordinary: "普通周", deadline: "截止附近" };
+
+  function percent(rate) {
+    return `${(100 * rate).toFixed(2)}%`;
+  }
+
+  function upcomingWeeks(origin) {
+    return Array.from({ length: 4 }, (_, i) => origin + i + 1);
+  }
+
+  function addTargetWeek(number) {
+    const phase = data.phases[number];
+    const due = data.deadlines.find((assessment) => assessment.week === number);
+    const item = document.createElement("li");
+    if (phase === "deadline") item.classList.add("course-time-deadline");
+    const weekLabel = document.createElement("strong");
+    weekLabel.textContent = `第 ${number} 周`;
+    const stageLabel = document.createElement("span");
+    stageLabel.textContent = phaseName[phase];
+    item.append(weekLabel, stageLabel);
+    if (due) {
+      const deadline = document.createElement("small");
+      deadline.textContent = `${due.label} 截止（开课第 ${due.day} 天）`;
+      item.append(deadline);
+    }
+    timeline.append(item);
+  }
+
+  function renderComparison(value) {
+    const week = Number(value);
+    if (!Number.isInteger(week) || !Object.hasOwn(data.phases, week)) return;
+    weekSelect.value = String(week);
+    const selected = data.risks[week]?.[stateSelect.value];
+    const targetWeeks = upcomingWeeks(week);
+    const stage = phaseName[data.phases[week]];
+    originNote.textContent = `从第 ${week} 周末出发（${stage}），预测其后四周内正式退课的概率。`;
+    timeline.replaceChildren();
+    if (!selected) {
+      riskA.textContent = riskB.textContent = "—";
+      timeline.hidden = true;
+      windowNote.textContent = `第 ${week} 周末出发要追踪到第 ${targetWeeks.at(-1)} 周，超出第 ${finalWeek} 周的研究窗口。可选择第 ${firstWeek}–${finalWeek - 4} 周查看四周预测。`;
+      return;
+    }
+
+    timeline.hidden = false;
+    targetWeeks.forEach(addTargetWeek);
+    riskA.textContent = percent(selected.a);
+    riskB.textContent = percent(selected.b);
+    windowNote.textContent = `B 第一步按第 ${targetWeeks[0]} 周（${phaseName[data.phases[targetWeeks[0]]]}）选矩阵，随后按时间顺序计算剩余三步。`;
+  }
+
+  window.renderCourseComparison = renderComparison;
+  window.openCourseComparison = () => {
+    window.switchView("engine");
+    renderComparison(weekSlider.value);
+    const panel = document.getElementById("course-comparison");
+    panel.scrollIntoView({ block: "start" });
+    document.getElementById("course-time-heading").focus({ preventScroll: true });
+  };
+
+  for (let week = firstWeek; week <= finalWeek; week++) {
+    const option = new Option(`第 ${week} 周末`, String(week));
+    weekSelect.add(option);
+  }
+  weekSelect.addEventListener("change", () => {
+    weekSlider.value = weekSelect.value;
+    weekSlider.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  stateSelect.addEventListener("change", () => renderComparison(weekSelect.value));
+
+  const recovery = document.getElementById("ab-recovery-summary");
+  for (const [index, phase] of ["deadline", "ordinary"].entries()) {
+    const stats = data.recovery[phase];
+    const value = document.createElement("strong");
+    value.textContent = percent(stats.rate);
+    if (index) recovery.append("，");
+    recovery.append(
+      `${phaseName[phase]} `,
+      value,
+      `（${counts.format(stats.count)} / ${counts.format(stats.total)}）`,
+    );
+  }
+  const modelError = document.getElementById("ab-brier-summary");
+  const both = document.createElement("strong");
+  both.textContent = `A ${brier.a.toFixed(6)}，B ${brier.b.toFixed(6)}`;
+  modelError.append(both, "。加入截止日后，误差略升。");
+  document.getElementById("ab-brier-scope").textContent =
+    `Brier 分数越低越好。两模型使用同一批 ${counts.format(brier.students)} 名学生和 ${counts.format(brier.origins)} 个预测起点。`;
+  renderComparison(weekSlider.value);
+})();
+
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 学生退课风险的马尔科夫链建模
 
-[English](README.md) · [方法与评估设计](docs/methodology.md) · [复现差异](docs/reproduction.md) · [结果](results/README.md)
+[English](README.md) · [方法与评估设计](docs/methodology.md) · [复现差异](docs/reproduction.md) · [结果](results/README.md) · [交互演示](demos/study-guardian/README.md)
 
 本仓库是随机过程课程的数据科学研究项目：用 Python 重建 **Kuzilek、Vaclavek、Fuglik 与 Zdrahal（2018）** 的吸收马尔科夫链，再利用 OULAD 检验作业截止分段、连续不活跃状态和时变退课风险模型。
 
@@ -68,6 +68,12 @@ Brier 分数越低越好。下面包含两种独立的评估设计，不能将�
 
 ![本地重算的 P1 转移矩阵](results/figures/P1_heatmap.png)
 
+## 交互演示：学迹守护
+
+新增的[学迹守护课堂原型](demos/study-guardian/README.md)提供教师端、学生端、作业日历联动和 A/B 风险对照。下载后用现代浏览器直接打开 [`index.html`](demos/study-guardian/index.html)，无需 Python 或外部库，可离线使用。GitHub 文件页仅显示源码，不会直接执行页面。
+
+名单、提醒与打卡均为模拟。内置七状态矩阵属于教学设定，部分 C 对照百分比与研究结果表不同；正式数值以 `results/` 为准，区别见[演示说明](demos/study-guardian/README.md)。
+
 ## 文件分类
 
 ```text
@@ -79,11 +85,12 @@ scripts/                 数据获取、汇总结果导出
 data/                    来源与校验和；raw/ 不上传
 references/              引用和来源哈希；private/ 不上传
 docs/                    方法、字段字典、验证与整理说明
+demos/                   课堂交互原型、使用与来源说明
 results/                 经过筛选的汇总表和本地生成图
 outputs/                 本地处理明细、个体预测、运行记录（不上传）
 ```
 
-运行 `python scripts/export_results.py` 只会导出白名单中的汇总结果。仓库不分发原始学生记录、学生 ID、个体风险、原论文全文、作者网页、原论文插图或组内课件和讲稿。
+运行 `python scripts/export_results.py` 只会导出白名单中的汇总结果。仓库不分发原始学生记录、真实学生 ID、个体风险、原论文全文、作者网页、原论文插图或组内课件和讲稿。
 
 ## 解释边界
 

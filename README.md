@@ -1,6 +1,6 @@
 # Markov Chain Modeling of Student Dropout Risk
 
-[中文说明](README.zh-CN.md) · [Methods](docs/methodology.md) · [Reproduction notes](docs/reproduction.md) · [Results](results/README.md)
+[中文说明](README.zh-CN.md) · [Methods](docs/methodology.md) · [Reproduction notes](docs/reproduction.md) · [Results](results/README.md) · [Interactive demo](demos/study-guardian/README.md)
 
 A stochastic processes course research project that reconstructs the absorbing Markov chains in **Kuzilek, Vaclavek, Fuglik & Zdrahal (2018)**, then evaluates deadline-dependent transitions, consecutive inactivity states, and time-varying withdrawal hazards on OULAD.
 
@@ -68,6 +68,19 @@ The first three models share **426 students, 8,627 origins, and 321 positive ori
 
 ![Reconstructed P1 transition matrix](results/figures/P1_heatmap.png)
 
+## Interactive classroom demo
+
+The supplied **学迹守护 / Study Guardian** prototype is available in
+[`demos/study-guardian/`](demos/study-guardian/README.md). Download and open
+[`index.html`](demos/study-guardian/index.html) in a modern browser; it works offline
+without Python or external libraries. GitHub's file page shows the source rather
+than executing it.
+
+It includes teacher/student views, linked assignment calendars and A/B risk
+comparisons. Named students and reminders are simulated. Its built-in seven-state
+matrix and some C reference percentages differ from the research outputs; consult
+the [demo notes](demos/study-guardian/README.md) before interpreting those panels.
+
 ## Repository map
 
 ```text
@@ -79,11 +92,12 @@ scripts/                 Data acquisition and aggregate-only result export
 data/                    Provenance and checksums; raw/ is ignored
 references/              Citations and source hashes; private/ is ignored
 docs/                    Methods, data dictionary, validation and release decisions
+demos/                   Standalone classroom prototype and usage/provenance notes
 results/                 Reviewed aggregate tables and locally generated figures
 outputs/                 Local derived records, predictions and run reports (ignored)
 ```
 
-Only the allowlisted aggregates are exported by `python scripts/export_results.py`. Raw records, student IDs, individual predictions, source PDFs, source HTML, course slides, and private group delivery documents are not distributed.
+Only the allowlisted aggregates are exported by `python scripts/export_results.py`. Raw records, real student identifiers, individual predictions, source PDFs, source HTML, course slides, and private group delivery documents are not distributed.
 
 ## Interpretation limits
 

@@ -1,2 +1,5 @@
 * text=auto eol=lf
 *.png binary
+
+# Keep the supplied standalone classroom demo byte-for-byte.
+demos/study-guardian/index.html -text whitespace=cr-at-eol
